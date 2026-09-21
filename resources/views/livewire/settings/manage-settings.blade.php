@@ -1,0 +1,142 @@
+<div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8 font-sans text-right">
+    
+    <!-- Header (Arabic) -->
+    <div class="mb-8 text-right">
+        <h2 class="text-3xl font-black text-slate-800 tracking-tight font-arabic">إعدادات المعمل وتخصيص النظام</h2>
+        <p class="mt-2 text-sm text-slate-500 font-arabic">إدارة بارامترات النظام، الهواتف الرسمية، العناوين، والشعار الرسمي المعتمد بالفواتير وتقارير التحاليل.</p>
+    </div>
+
+    <!-- Success Message -->
+    @if (session()->has('message'))
+        <div x-data="{ show: true }" x-show="show" x-transition.opacity.duration.500ms
+             class="mb-6 rounded-xl bg-emerald-50 p-4 border border-emerald-200 flex items-center justify-between flex-row-reverse">
+            <div class="flex items-center gap-2 flex-row-reverse">
+                <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-emerald-500" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-sm font-bold text-emerald-800 font-arabic">
+                        {{ session('message') }}
+                    </p>
+                </div>
+            </div>
+            <button @click="show = false" class="text-emerald-500 font-bold">&times;</button>
+        </div>
+    @endif
+
+    <form wire:submit.prevent="save" class="space-y-6">
+        <!-- Main Settings Card -->
+        <div class="bg-white border border-slate-100 shadow-sm rounded-2xl overflow-hidden">
+            <div class="px-6 py-5 border-b border-slate-50 bg-slate-50/50 text-right">
+                <h3 class="text-lg font-bold text-slate-800 font-arabic">البيانات الأساسية وتفاصيل الاتصال</h3>
+            </div>
+            
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-right">
+                <!-- Lab Name (AR) -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">اسم المعمل (بالعربية)</label>
+                    <input type="text" wire:model="lab_name_ar" dir="rtl"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-arabic">
+                </div>
+                <!-- Lab Name (EN) -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">اسم المعمل (بالإنجليزية)</label>
+                    <input type="text" wire:model="lab_name_en" dir="ltr"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-sans text-right">
+                </div>
+
+                <!-- Phones -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">رقم الهاتف للاستعلامات والدعم</label>
+                    <input type="text" wire:model="phone_inquiries" dir="ltr"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-sans text-right">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">رقم الهاتف لحجز الزيارات المنزلية</label>
+                    <input type="text" wire:model="phone_home_visits" dir="ltr"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-sans text-right">
+                </div>
+                
+                <!-- Financial & Management -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">تفاصيل الحساب المالي (إينستاباي / محفظة فودافون كاش)</label>
+                    <input type="text" wire:model="instapay_details" dir="rtl"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-arabic">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">إدارة المعمل والتواقيع (مثال: د. ماهر محمد سليمان)</label>
+                    <input type="text" wire:model="management_info" dir="rtl"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-arabic">
+                </div>
+                
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">ملاحظات وشروط إخلاء المسؤولية (تظهر أسفل تقرير النتائج PDF المطبوع)</label>
+                    <textarea wire:model="disclaimer_notes" rows="3" dir="rtl"
+                              class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-arabic"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- File Uploads Card -->
+        <div class="bg-white border border-slate-100 shadow-sm rounded-2xl overflow-hidden">
+            <div class="px-6 py-5 border-b border-slate-50 bg-slate-50/50 text-right">
+                <h3 class="text-lg font-bold text-slate-800 font-arabic">الشعار الرسمي المعتمد والتوقيعات</h3>
+            </div>
+            
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
+                <!-- Logo -->
+                <div class="flex flex-col items-center justify-center border-2 border-dashed border-slate-200 rounded-2xl p-6 hover:bg-slate-50/50 transition-colors relative group">
+                    <div class="w-full text-center">
+                        @if ($logo)
+                            <img src="{{ $logo->temporaryUrl() }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm mb-4">
+                        @elseif ($existing_logo)
+                            <img src="{{ asset('storage/' . $existing_logo) }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm mb-4">
+                        @else
+                            <svg class="mx-auto h-12 w-12 text-slate-350 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        @endif
+                        <label class="relative cursor-pointer bg-white rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold text-teal-600 hover:text-teal-700 transition-colors shadow-sm focus-within:outline-none">
+                            <span>تحميل الشعار الرسمي للمعمل</span>
+                            <input type="file" wire:model="logo" class="sr-only">
+                        </label>
+                        <p class="text-[10px] text-slate-400 mt-3 font-arabic">ملفات PNG أو JPG بحد أقصى 2 ميجابايت</p>
+                    </div>
+                </div>
+
+                <!-- Signature -->
+                <div class="flex flex-col items-center justify-center border-2 border-dashed border-slate-200 rounded-2xl p-6 hover:bg-slate-50/50 transition-colors relative group">
+                    <div class="w-full text-center">
+                        @if ($digital_signature)
+                            <img src="{{ $digital_signature->temporaryUrl() }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm mb-4">
+                        @elseif ($existing_signature)
+                            <img src="{{ asset('storage/' . $existing_signature) }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm mb-4">
+                        @else
+                            <svg class="mx-auto h-12 w-12 text-slate-350 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        @endif
+                        <label class="relative cursor-pointer bg-white rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold text-teal-600 hover:text-teal-700 transition-colors shadow-sm focus-within:outline-none">
+                            <span>تحميل توقيع المدير الطبي المعتمد</span>
+                            <input type="file" wire:model="digital_signature" class="sr-only">
+                        </label>
+                        <p class="text-[10px] text-slate-400 mt-3 font-arabic">ينصح باستخدام صورة توقيع بخلفية شفافة PNG</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="flex justify-end pt-4">
+            <button type="submit" class="inline-flex justify-center py-3.5 px-8 border border-transparent shadow-lg text-sm font-bold rounded-xl text-white bg-teal-600 hover:bg-teal-700 transform transition-all hover:scale-[1.02] font-arabic">
+                <span wire:loading.remove wire:target="save">حفظ وتحديث الإعدادات</span>
+                <span wire:loading wire:target="save" class="flex items-center">
+                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    جاري حفظ الإعدادات...
+                </span>
+            </button>
+        </div>
+    </form>
+</div>
