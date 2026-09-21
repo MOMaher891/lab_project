@@ -6,6 +6,9 @@ $labNameEn = \App\Models\Setting::get('lab_name_en', 'Al-Rahman Lab');
 $phoneInquiries = \App\Models\Setting::get('phone_inquiries', '01146788020');
 $phoneHomeVisits = \App\Models\Setting::get('phone_home_visits', '01146788020');
 $managementInfo = \App\Models\Setting::get('management_info', 'د . ماهر محمد');
+$labAddress = \App\Models\Setting::get('lab_address', 'شارع التحرير، وسط البلد، أمام المقر الرئيسي لبنك مصر.');
+$workingHoursSatThu = \App\Models\Setting::get('working_hours_sat_thu', '09:00 AM - 11:00 PM');
+$workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM - 10:00 PM');
 @endphp
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth scroll-pt-20">
@@ -395,15 +398,15 @@ $managementInfo = \App\Models\Setting::get('management_info', 'د . ماهر م�
                     <div class="space-y-4 text-sm text-teal-100/90 leading-relaxed">
                         <div class="flex justify-between border-b border-white/10 pb-3">
                             <span>من السبت إلى الخميس</span>
-                            <span class="font-bold font-sans">09:00 AM - 11:00 PM</span>
+                            <span class="font-bold font-sans" dir="ltr">{{ $workingHoursSatThu }}</span>
                         </div>
                         <div class="flex justify-between border-b border-white/10 pb-3">
                             <span>يوم الجمعة</span>
-                            <span class="font-bold font-sans">02:00 PM - 10:00 PM</span>
+                            <span class="font-bold font-sans" dir="ltr">{{ $workingHoursFriday }}</span>
                         </div>
                         <div class="pt-3">
                             <h4 class="font-bold text-teal-300 mb-1">المركز الرئيسي للمعمل:</h4>
-                            <p>شارع التحرير، وسط البلد، أمام المقر الرئيسي لبنك مصر.</p>
+                            <p class="leading-relaxed">{{ $labAddress }}</p>
                         </div>
                     </div>
 

@@ -14,6 +14,9 @@ class ManageSettings extends Component
     public $lab_name_en;
     public $phone_inquiries;
     public $phone_home_visits;
+    public $lab_address;
+    public $working_hours_sat_thu;
+    public $working_hours_friday;
     public $instapay_details;
     public $management_info;
     public $disclaimer_notes;
@@ -30,6 +33,9 @@ class ManageSettings extends Component
         $this->lab_name_en = Setting::get('lab_name_en', 'Al-Rahman Lab');
         $this->phone_inquiries = Setting::get('phone_inquiries');
         $this->phone_home_visits = Setting::get('phone_home_visits');
+        $this->lab_address = Setting::get('lab_address', 'شارع التحرير، وسط البلد، أمام المقر الرئيسي لبنك مصر.');
+        $this->working_hours_sat_thu = Setting::get('working_hours_sat_thu', '09:00 AM - 11:00 PM');
+        $this->working_hours_friday = Setting::get('working_hours_friday', '02:00 PM - 10:00 PM');
         $this->instapay_details = Setting::get('instapay_details');
         $this->management_info = Setting::get('management_info');
         $this->disclaimer_notes = Setting::get('disclaimer_notes');
@@ -44,6 +50,9 @@ class ManageSettings extends Component
         Setting::set('lab_name_en', $this->lab_name_en);
         Setting::set('phone_inquiries', $this->phone_inquiries);
         Setting::set('phone_home_visits', $this->phone_home_visits);
+        Setting::set('lab_address', $this->lab_address);
+        Setting::set('working_hours_sat_thu', $this->working_hours_sat_thu);
+        Setting::set('working_hours_friday', $this->working_hours_friday);
         Setting::set('instapay_details', $this->instapay_details);
         Setting::set('management_info', $this->management_info);
         Setting::set('disclaimer_notes', $this->disclaimer_notes);

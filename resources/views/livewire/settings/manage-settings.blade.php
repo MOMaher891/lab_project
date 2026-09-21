@@ -71,6 +71,26 @@
                            class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-arabic">
                 </div>
                 
+                <!-- Address & Working Hours -->
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">عنوان المركز الرئيسي والفروع</label>
+                    <input type="text" wire:model="lab_address" dir="rtl" placeholder="شارع التحرير، وسط البلد، أمام المقر الرئيسي لبنك مصر."
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-arabic">
+                    <p class="text-xs text-slate-400 mt-1 font-arabic">يظهر في بطاقة أوقات العمل وعناوين الفروع على الصفحة الرئيسية.</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">أوقات العمل (من السبت إلى الخميس)</label>
+                    <input type="text" wire:model="working_hours_sat_thu" dir="ltr" placeholder="09:00 AM - 11:00 PM"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-sans text-right">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">أوقات العمل (يوم الجمعة)</label>
+                    <input type="text" wire:model="working_hours_friday" dir="ltr" placeholder="02:00 PM - 10:00 PM"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-sans text-right">
+                </div>
+                
                 <div class="md:col-span-2">
                     <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">ملاحظات وشروط إخلاء المسؤولية (تظهر أسفل تقرير النتائج PDF المطبوع)</label>
                     <textarea wire:model="disclaimer_notes" rows="3" dir="rtl"
