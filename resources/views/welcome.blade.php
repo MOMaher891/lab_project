@@ -93,28 +93,28 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
     </header>
 
     <!-- Mobile Navigation Drawer Backdrop -->
-    <div x-show="mobileMenu" 
-         x-transition:enter="transition-opacity ease-linear duration-300"
-         x-transition:enter-start="opacity-0"
-         x-transition:enter-end="opacity-100"
-         x-transition:leave="transition-opacity ease-linear duration-300"
-         x-transition:leave-start="opacity-100"
-         x-transition:leave-end="opacity-0"
-         @click="mobileMenu = false"
-         class="md:hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[998]" 
-         style="display: none;"></div>
+    <div x-show="mobileMenu"
+        x-transition:enter="transition-opacity ease-linear duration-300"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity ease-linear duration-300"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        @click="mobileMenu = false"
+        class="md:hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[998]"
+        style="display: none;"></div>
 
     <!-- Mobile Navigation Drawer Panel -->
-    <div x-show="mobileMenu" 
-         x-transition:enter="transition ease-out duration-300 transform" 
-         x-transition:enter-start="translate-x-full" 
-         x-transition:enter-end="translate-x-0" 
-         x-transition:leave="transition ease-in duration-200 transform" 
-         x-transition:leave-start="translate-x-0" 
-         x-transition:leave-end="translate-x-full" 
-         class="md:hidden fixed inset-y-0 right-0 w-4/5 max-w-sm bg-white shadow-2xl z-[999] p-6 flex flex-col justify-between overflow-y-auto" 
-         style="display: none;">
-        
+    <div x-show="mobileMenu"
+        x-transition:enter="transition ease-out duration-300 transform"
+        x-transition:enter-start="translate-x-full"
+        x-transition:enter-end="translate-x-0"
+        x-transition:leave="transition ease-in duration-200 transform"
+        x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="translate-x-full"
+        class="md:hidden fixed inset-y-0 right-0 w-4/5 max-w-sm bg-white shadow-2xl z-[999] p-6 flex flex-col justify-between overflow-y-auto"
+        style="display: none;">
+
         <div class="space-y-8">
             <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                 <a href="/" class="flex items-center gap-2">
@@ -133,21 +133,29 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
 
             <nav class="flex flex-col gap-4 font-bold text-base text-slate-700">
                 <a @click="mobileMenu = false" href="#hero" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-teal-50 hover:text-teal-600 transition-colors">
-                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
                     <span>الرئيسية</span>
                 </a>
                 <a @click="mobileMenu = false" href="#services" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-teal-50 hover:text-teal-600 transition-colors">
-                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                    </svg>
                     <span>خدماتنا</span>
                 </a>
                 @if(count($offers) > 0)
                 <a @click="mobileMenu = false" href="#offers" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-teal-50 hover:text-teal-600 transition-colors">
-                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7.464 1.218a5.5 5.5 0 117.778 7.778L12 18l-.314-.304a5.5 5.5 0 01-3.15-7.478z"></path></svg>
+                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7.464 1.218a5.5 5.5 0 117.778 7.778L12 18l-.314-.304a5.5 5.5 0 01-3.15-7.478z"></path>
+                    </svg>
                     <span>العروض والخصومات</span>
                 </a>
                 @endif
                 <a @click="mobileMenu = false" href="#contact" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-teal-50 hover:text-teal-600 transition-colors">
-                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
                     <span>اتصل بنا</span>
                 </a>
             </nav>
@@ -198,9 +206,7 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
                             </svg>
                             اطلب زيارة منزلية مجانية
                         </a>
-                        <a href="#search-section" class="inline-flex items-center justify-center px-8 py-4 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold rounded-2xl transition-all transform hover:-translate-y-0.5">
-                            تصفح أسعار التحاليل
-                        </a>
+
                     </div>
                 </div>
 
