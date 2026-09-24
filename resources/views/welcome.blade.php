@@ -15,6 +15,91 @@ $seoKeywords = \App\Models\Setting::get('seo_keywords', 'معمل الرحمن �
 $googleSiteVerification = \App\Models\Setting::get('google_site_verification', '');
 $labLogo = \App\Models\Setting::get('lab_logo');
 $ogImageUrl = $labLogo ? asset('storage/' . $labLogo) : asset('images/lab_hero_banner.png');
+
+$medicalBusinessSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'MedicalBusiness',
+    'name' => 'معمل الرحمن للتحاليل الطبية',
+    'alternateName' => ['معمل الرحمن الخصوص', 'معمل الرحمن', 'Al-Rahman Medical Laboratory'],
+    'image' => $ogImageUrl,
+    'url' => url('/'),
+    'telephone' => $phoneInquiries,
+    'priceRange' => '$$',
+    'address' => [
+        '@type' => 'PostalAddress',
+        'streetAddress' => $labAddress,
+        'addressLocality' => 'الخصوص',
+        'addressRegion' => 'القليوبية',
+        'postalCode' => '13725',
+        'addressCountry' => 'EG',
+    ],
+    'geo' => [
+        '@type' => 'GeoCoordinates',
+        'latitude' => 30.1650,
+        'longitude' => 31.3325,
+    ],
+    'openingHoursSpecification' => [
+        [
+            '@type' => 'OpeningHoursSpecification',
+            'dayOfWeek' => ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+            'opens' => '09:00',
+            'closes' => '23:00',
+        ],
+        [
+            '@type' => 'OpeningHoursSpecification',
+            'dayOfWeek' => 'Friday',
+            'opens' => '14:00',
+            'closes' => '22:00',
+        ],
+    ],
+    'areaServed' => [
+        ['@type' => 'Place', 'name' => 'الخصوص'],
+        ['@type' => 'Place', 'name' => 'المرج'],
+        ['@type' => 'Place', 'name' => 'عزبة النخل'],
+        ['@type' => 'Place', 'name' => 'محافظة القليوبية'],
+    ],
+    'medicalSpecialty' => 'Pathology',
+    'description' => $seoDescription,
+];
+
+$faqSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'FAQPage',
+    'mainEntity' => [
+        [
+            '@type' => 'Question',
+            'name' => 'أين يقع معمل الرحمن للتحاليل الطبية بالخصوص؟',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'يقع معمل الرحمن في ' . $labAddress . '، ويقدم خدماته لسكان الخصوص والمناطق المجاورة بأعلى دقة وأحدث الأجهزة.',
+            ],
+        ],
+        [
+            '@type' => 'Question',
+            'name' => 'هل يوفر معمل الرحمن بالخصوص خدمة الزيارات المنزلية وسحب العينات؟',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'نعم، يوفر معمل الرحمن بالخصوص خدمة سحب العينات والزيارات المنزلية المجانية لكبار السن وجميع المرضى داخل نطاق الخصوص عبر الاتصال أو الواتساب على الرقم ' . $phoneHomeVisits . '.',
+            ],
+        ],
+        [
+            '@type' => 'Question',
+            'name' => 'ما هي مواعيد عمل معمل الرحمن في الخصوص؟',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'يعمل المعمل طوال أيام الأسبوع: من السبت إلى الخميس من ' . $workingHoursSatThu . '، ويوم الجمعة من ' . $workingHoursFriday . '.',
+            ],
+        ],
+        [
+            '@type' => 'Question',
+            'name' => 'كيف يمكنني استلام نتائج التحاليل الطبية من معمل الرحمن؟',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'يمكنك استلام النتائج مطبوعة من مقر المعمل بالخصوص أو تحميل تقرير PDF الرقمي المعتمد أو استلامها مباشرة وفورياً عبر تطبيق الواتساب.',
+            ],
+        ],
+    ],
+];
 @endphp
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth scroll-pt-20">
@@ -59,105 +144,12 @@ $ogImageUrl = $labLogo ? asset('storage/' . $labLogo) : asset('images/lab_hero_b
 
     <!-- Schema.org JSON-LD Structured Data for Local Medical Business & FAQ -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalBusiness",
-      "name": "معمل الرحمن للتحاليل الطبية",
-      "alternateName": ["معمل الرحمن الخصوص", "معمل الرحمن", "Al-Rahman Medical Laboratory"],
-      "image": "{{ $ogImageUrl }}",
-      "url": "{{ url('/') }}",
-      "telephone": "{{ $phoneInquiries }}",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "{{ $labAddress }}",
-        "addressLocality": "الخصوص",
-        "addressRegion": "القليوبية",
-        "postalCode": "13725",
-        "addressCountry": "EG"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 30.1650,
-        "longitude": 31.3325
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-          "opens": "09:00",
-          "closes": "23:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "Friday",
-          "opens": "14:00",
-          "closes": "22:00"
-        }
-      ],
-      "areaServed": [
-        {
-          "@type": "Place",
-          "name": "الخصوص"
-        },
-        {
-          "@type": "Place",
-          "name": "المرج"
-        },
-        {
-          "@type": "Place",
-          "name": "عزبة النخل"
-        },
-        {
-          "@type": "Place",
-          "name": "محافظة القليوبية"
-        }
-      ],
-      "medicalSpecialty": "Pathology",
-      "description": "{{ $seoDescription }}"
-    }
+    {!! json_encode($medicalBusinessSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
 
     <!-- FAQPage Schema for Search Rich Snippets -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "أين يقع معمل الرحمن للتحاليل الطبية؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "يقع معمل الرحمن في مدينة الخصوص - محافظة القليوبية، ويقدم خدماته لسكان الخصوص والمناطق المجاورة بأعلى دقة وأحدث الأجهزة."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "هل يوفر معمل الرحمن بالخصوص خدمة الزيارات المنزلية وسحب العينات؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "نعم، يوفر معمل الرحمن بالخصوص خدمة سحب العينات والزيارات المنزلية المجانية لكبار السن وجميع المرضى داخل نطاق الخصوص عبر الاتصال أو الواتساب على الرقم {{ $phoneHomeVisits }}."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "ما هي مواعيد عمل معمل الرحمن في الخصوص؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "يعمل المعمل طوال أيام الأسبوع: من السبت إلى الخميس من {{ $workingHoursSatThu }}، ويوم الجمعة من {{ $workingHoursFriday }}."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "كيف يمكنني استلام نتائج التحاليل الطبية من معمل الرحمن؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "يمكنك استلام النتائج مطبوعة من مقر المعمل بالخصوص أو تحميل تقرير PDF الرقمي المعتمد أو استلامها مباشرة وفورياً عبر تطبيق الواتساب."
-          }
-        }
-      ]
-    }
+    {!! json_encode($faqSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
 
     <!-- Fonts: Cairo & Outfit -->
