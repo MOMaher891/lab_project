@@ -1,14 +1,20 @@
 @php
 $offers = \App\Models\Offer::where('is_active', true)->where('end_date', '>=', today())->orderBy('end_date', 'asc')->take(6)->get();
 $tests = \App\Models\Test::where('is_active', true)->get();
-$labNameAr = \App\Models\Setting::get('lab_name_ar', 'معمل الرحمن');
+$labNameAr = \App\Models\Setting::get('lab_name_ar', 'معمل الرحمن للتحاليل الطبية');
 $labNameEn = \App\Models\Setting::get('lab_name_en', 'Al-Rahman Lab');
 $phoneInquiries = \App\Models\Setting::get('phone_inquiries', '01146788020');
 $phoneHomeVisits = \App\Models\Setting::get('phone_home_visits', '01146788020');
-$managementInfo = \App\Models\Setting::get('management_info', 'د . ماهر محمد');
-$labAddress = \App\Models\Setting::get('lab_address', 'شارع التحرير، وسط البلد، أمام المقر الرئيسي لبنك مصر.');
+$managementInfo = \App\Models\Setting::get('management_info', 'د. ماهر محمد');
+$labAddress = \App\Models\Setting::get('lab_address', 'الخصوص - شارع الخصوص العمومي، محافظة القليوبية');
 $workingHoursSatThu = \App\Models\Setting::get('working_hours_sat_thu', '09:00 AM - 11:00 PM');
 $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM - 10:00 PM');
+$seoTitle = \App\Models\Setting::get('seo_title', 'معمل الرحمن للتحاليل الطبية - الخصوص | دقة وسرعة في النتائج وزيارات منزلية');
+$seoDescription = \App\Models\Setting::get('seo_description', 'معمل الرحمن للتحاليل الطبية بالخصوص - أفضل معمل تحاليل طبية في الخصوص والقليوبية تحت إشراف نخبة من الأطباء المتخصصين. نتائج دقيقة، باقات تحاليل شاملة، وسحب عينات وزيارات منزلية مجانية.');
+$seoKeywords = \App\Models\Setting::get('seo_keywords', 'معمل الرحمن للتحاليل الطبية, معمل الرحمن الخصوص, معمل تحاليل في الخصوص, معمل الرحمن, معامل الخصوص, تحاليل طبية الخصوص, تحاليل دم الخصوص, زيارات منزلية للتحاليل بالخصوص, دكتور تحاليل الخصوص, باقات تحاليل الخصوص');
+$googleSiteVerification = \App\Models\Setting::get('google_site_verification', '');
+$labLogo = \App\Models\Setting::get('lab_logo');
+$ogImageUrl = $labLogo ? asset('storage/' . $labLogo) : asset('images/lab_hero_banner.png');
 @endphp
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth scroll-pt-20">
@@ -16,7 +22,143 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $labNameAr }} - دقة وموثوقية في التحاليل الطبية</title>
+    <title>{{ $seoTitle }}</title>
+
+    <!-- Essential SEO Meta Tags -->
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="keywords" content="{{ $seoKeywords }}">
+    <meta name="author" content="{{ $labNameAr }}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    <!-- Local SEO Geo Meta Tags for Al Khosous / Qalyubia -->
+    <meta name="geo.region" content="EG-KB">
+    <meta name="geo.placename" content="الخصوص, محافظة القليوبية, مصر">
+    <meta name="geo.position" content="30.1650;31.3325">
+    <meta name="ICBM" content="30.1650, 31.3325">
+
+    @if(!empty($googleSiteVerification))
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="{{ $googleSiteVerification }}">
+    @endif
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="business.business">
+    <meta property="og:site_name" content="{{ $labNameAr }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:image" content="{{ $ogImageUrl }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:locale" content="ar_EG">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $ogImageUrl }}">
+
+    <!-- Schema.org JSON-LD Structured Data for Local Medical Business & FAQ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalBusiness",
+      "name": "معمل الرحمن للتحاليل الطبية",
+      "alternateName": ["معمل الرحمن الخصوص", "معمل الرحمن", "Al-Rahman Medical Laboratory"],
+      "image": "{{ $ogImageUrl }}",
+      "url": "{{ url('/') }}",
+      "telephone": "{{ $phoneInquiries }}",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ $labAddress }}",
+        "addressLocality": "الخصوص",
+        "addressRegion": "القليوبية",
+        "postalCode": "13725",
+        "addressCountry": "EG"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.1650,
+        "longitude": 31.3325
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+          "opens": "09:00",
+          "closes": "23:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Friday",
+          "opens": "14:00",
+          "closes": "22:00"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "الخصوص"
+        },
+        {
+          "@type": "Place",
+          "name": "المرج"
+        },
+        {
+          "@type": "Place",
+          "name": "عزبة النخل"
+        },
+        {
+          "@type": "Place",
+          "name": "محافظة القليوبية"
+        }
+      ],
+      "medicalSpecialty": "Pathology",
+      "description": "{{ $seoDescription }}"
+    }
+    </script>
+
+    <!-- FAQPage Schema for Search Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "أين يقع معمل الرحمن للتحاليل الطبية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يقع معمل الرحمن في مدينة الخصوص - محافظة القليوبية، ويقدم خدماته لسكان الخصوص والمناطق المجاورة بأعلى دقة وأحدث الأجهزة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يوفر معمل الرحمن بالخصوص خدمة الزيارات المنزلية وسحب العينات؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، يوفر معمل الرحمن بالخصوص خدمة سحب العينات والزيارات المنزلية المجانية لكبار السن وجميع المرضى داخل نطاق الخصوص عبر الاتصال أو الواتساب على الرقم {{ $phoneHomeVisits }}."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هي مواعيد عمل معمل الرحمن في الخصوص؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يعمل المعمل طوال أيام الأسبوع: من السبت إلى الخميس من {{ $workingHoursSatThu }}، ويوم الجمعة من {{ $workingHoursFriday }}."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف يمكنني استلام نتائج التحاليل الطبية من معمل الرحمن؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يمكنك استلام النتائج مطبوعة من مقر المعمل بالخصوص أو تحميل تقرير PDF الرقمي المعتمد أو استلامها مباشرة وفورياً عبر تطبيق الواتساب."
+          }
+        }
+      ]
+    }
+    </script>
 
     <!-- Fonts: Cairo & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,6 +195,7 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
                         @if(count($offers) > 0)
                         <a href="#offers" class="hover:text-teal-600 transition-colors">العروض والخصومات</a>
                         @endif
+                        <a href="#faq" class="hover:text-teal-600 transition-colors">الأسئلة الشائعة</a>
                         <a href="#contact" class="hover:text-teal-600 transition-colors">اتصل بنا</a>
                     </nav>
                 </div>
@@ -185,28 +328,40 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
 
                 <!-- Text Side (7 Columns) -->
                 <div class="lg:col-span-7 text-right space-y-6">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-50 border border-teal-100 text-teal-800 text-xs font-bold shadow-sm">
-                        <span class="w-2.5 h-2.5 rounded-full bg-teal-550 bg-teal-500 animate-pulse"></span>
-                        تحت إشراف: {{ $managementInfo }}
+                    <div class="inline-flex flex-wrap items-center gap-2">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-50 border border-teal-100 text-teal-800 text-xs font-bold shadow-sm">
+                            <span class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></span>
+                            تحت إشراف: {{ $managementInfo }}
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                            <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            الفرع الرئيسي: الخصوص - القليوبية
+                        </div>
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-tight">
-                        دقة في التحاليل، <br />
-                        <span class="bg-gradient-to-r from-teal-600 to-blue-600 bg-clip-text text-transparent">رعاية صحية تثق بها أسرتك.</span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight">
+                        معمل الرحمن للتحاليل الطبية بالخصوص <br />
+                        <span class="bg-gradient-to-r from-teal-600 to-blue-600 bg-clip-text text-transparent">دقة تشخيصية ورعاية تثق بها أسرتك</span>
                     </h1>
 
-                    <p class="text-lg text-slate-500 font-medium leading-relaxed max-w-2xl">
-                        مرحباً بكم في {{ $labNameAr }}. نحن ملتزمون بتقديم أدق نتائج التحاليل الطبية والتشخيصية بأحدث النظم والأجهزة المعملية الآلية بالكامل. استمتع بنتائج معتمدة، وخدمة زيارات منزلية مجانية لتوفير الراحة التامة لك ولأسرتك.
+                    <p class="text-base sm:text-lg text-slate-500 font-medium leading-relaxed max-w-2xl">
+                        أهلاً بكم في <strong>معمل الرحمن للتحاليل الطبية</strong> بمدينة الخصوص. نلتزم بتقديم أدق النتائج التشخيصية بأحدث النظم والأجهزة المعملية الآلية بالكامل. نوفر خدمة سحب العينات والزيارات المنزلية المجانية بمدينة الخصوص والمناطق المجاورة، مع إمكانية استلام النتائج وفحصها عبر الواتساب فوراً.
                     </p>
 
-                    <div class="flex flex-wrap gap-4 pt-4 justify-start">
+                    <div class="flex flex-wrap gap-4 pt-2 justify-start">
                         <a href="tel:{{ $phoneHomeVisits }}" class="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-teal-600 to-blue-600 text-white font-bold rounded-2xl shadow-lg shadow-teal-500/20 hover:shadow-teal-500/40 transition-all transform hover:-translate-y-0.5">
                             <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                             </svg>
-                            اطلب زيارة منزلية مجانية
+                            اطلب زيارة منزلية مجانية في الخصوص
                         </a>
 
+                        <a href="#services" class="inline-flex items-center justify-center px-6 py-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all">
+                            استكشف الفحوصات والخدمات
+                        </a>
                     </div>
                 </div>
 
@@ -218,13 +373,13 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
 
                         <!-- Real Generated Lab Banner Image -->
                         <img src="{{ asset('images/lab_hero_banner.png') }}"
-                            alt="معمل تحاليل طبي متطور"
+                            alt="معمل الرحمن للتحاليل الطبية الخصوص"
                             class="w-full h-full object-cover">
 
                         <!-- Small overlay card -->
                         <div class="absolute bottom-4 right-4 left-4 bg-white/90 backdrop-blur-md p-4 rounded-2xl border border-slate-100/50 shadow-lg z-20 text-right">
-                            <span class="text-xs font-bold text-teal-600 block">أحدث التقنيات</span>
-                            <span class="text-sm font-black text-slate-800 mt-1 block">أجهزة آلية معتمدة دولياً بنسبة خطأ 0%</span>
+                            <span class="text-xs font-bold text-teal-600 block">معمل الرحمن الخصوص</span>
+                            <span class="text-sm font-black text-slate-800 mt-1 block">أحدث أجهزة التحاليل الآلية بنسبة خطأ 0%</span>
                         </div>
                     </div>
                 </div>
@@ -243,15 +398,15 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
                 </div>
                 <div>
                     <div class="text-3xl sm:text-4xl font-black text-blue-600 font-sans">20,000+</div>
-                    <div class="text-sm text-slate-500 font-bold mt-1">عينة تم تحليلها بدقة</div>
+                    <div class="text-sm text-slate-500 font-bold mt-1">عينة تم تحليلها في الخصوص</div>
                 </div>
                 <div>
                     <div class="text-3xl sm:text-4xl font-black text-teal-600 font-sans">0 ج.م</div>
-                    <div class="text-sm text-slate-500 font-bold mt-1">رسوم سحب العينات بالمنزل</div>
+                    <div class="text-sm text-slate-500 font-bold mt-1">سحب عينات بالمنزل في الخصوص</div>
                 </div>
                 <div>
                     <div class="text-3xl sm:text-4xl font-black text-blue-600 font-sans">15 دقيقة</div>
-                    <div class="text-sm text-slate-500 font-bold mt-1">متوسط وقت سحب العينة</div>
+                    <div class="text-sm text-slate-500 font-bold mt-1">سرعة تلبية الزيارة المنزلية</div>
                 </div>
             </div>
         </div>
@@ -261,8 +416,8 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
     <section id="services" class="py-20 md:py-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-16">
             <div class="space-y-4 max-w-xl mx-auto">
-                <h2 class="text-3xl sm:text-4xl font-black text-slate-900">خدماتنا الطبية المتميزة</h2>
-                <p class="text-slate-500 font-medium">نحن في {{ $labNameAr }} نسعى لتقديم باقة متكاملة من الخدمات المعملية لراحتكم وتوفير الوقت.</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900">خدمات معمل الرحمن للتحاليل الطبية بالخصوص</h2>
+                <p class="text-slate-500 font-medium">نحن في {{ $labNameAr }} نسعى لتقديم باقة متكاملة من أدق الخدمات والتحاليل المعملية لأهالي الخصوص وضواحيها.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -273,9 +428,9 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-800 mb-3">فحوصات شاملة</h3>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">فحوصات طبية شاملة</h3>
                     <p class="text-slate-500 text-sm leading-relaxed">
-                        نقدم جميع أنواع التحاليل الطبية من فحوصات الدم، المناعة، الهرمونات، الأورام، والتحاليل الدورية الشاملة للاطمئنان على وظائف الجسم بالكامل.
+                        نقدم جميع أنواع التحاليل الطبية من فحوصات الدم، صورة الدم الكاملة CBC، وظائف الكبد والكلى، السكر التراكمي، المناعة، الهرمونات، ودلالات الأورام.
                     </p>
                 </div>
 
@@ -286,9 +441,9 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-800 mb-3">النتائج الرقمية الفورية</h3>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">النتائج الرقمية عبر الواتساب</h3>
                     <p class="text-slate-500 text-sm leading-relaxed">
-                        يمكنك تصفح وتحميل نتائج تحاليلك الطبية بصيغة PDF مباشرة بمجرد اعتمادها، مع ميزة الإرسال الفوري لتقريرك عبر تطبيق الواتساب.
+                        يمكنك استلام نتائج تحاليلك الطبية بصيغة PDF فور اعتمادها وإرسالها مباشرة إلى هاتفك عبر الواتساب، مما يوفر وقتك وجهدك.
                     </p>
                 </div>
 
@@ -299,23 +454,39 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7.464 1.218a5.5 5.5 0 117.778 7.778L12 18l-.314-.304a5.5 5.5 0 01-3.15-7.478z"></path>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-800 mb-3">باقات وعروض توفيرية</h3>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">باقات وعروض توفيرية بالخصوص</h3>
                     <p class="text-slate-500 text-sm leading-relaxed">
-                        صممنا باقات تحاليل خاصة بالخصومات المناسبة لتشجيع الفحص الدوري مثل باقة السكر، باقة الغدة الدرقية، وباقات الفحص الشامل الموفرة.
+                        باقات تحاليل مخصصة بأسعار تنافسية تناسب جميع أفراد الأسرة لتشجيع الفحص المبكر والاطمئنان الدوري على الصحة العامة.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-
+    <!-- Geographic Coverage Banner -->
+    <section class="py-10 bg-gradient-to-r from-teal-50 to-blue-50 border-y border-teal-100/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">
+                نخدم كافة مناطق مدينة الخصوص والمناطق المجاورة
+            </h3>
+            <p class="text-sm text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                تغطي خدمات معمل الرحمن وسحب العينات المنزلي كافة شوارع وأحياء الخصوص: شارع الخصوص العمومي، محطة الشجرة، شارع الرشاح، السقيلي، شارع العروبة، عزبة النخل، المرج، والخانكة بمحافظة القليوبية.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+                <span class="px-3 py-1 bg-white rounded-full text-xs font-bold text-teal-700 border border-teal-100 shadow-sm">معمل الرحمن الخصوص</span>
+                <span class="px-3 py-1 bg-white rounded-full text-xs font-bold text-teal-700 border border-teal-100 shadow-sm">تحاليل طبية بالخصوص</span>
+                <span class="px-3 py-1 bg-white rounded-full text-xs font-bold text-teal-700 border border-teal-100 shadow-sm">زيارة منزلية مجانية</span>
+                <span class="px-3 py-1 bg-white rounded-full text-xs font-bold text-teal-700 border border-teal-100 shadow-sm">معمل تحاليل القليوبية</span>
+            </div>
+        </div>
+    </section>
 
     <!-- Offers Section -->
     @if(count($offers) > 0)
     <section id="offers" class="py-20 md:py-28 bg-slate-50 border-y border-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
             <div class="text-center space-y-4 max-w-xl mx-auto">
-                <h2 class="text-3xl sm:text-4xl font-black text-slate-900">باقات التحاليل والعروض النشطة</h2>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900">باقات التحاليل والعروض النشطة في الخصوص</h2>
                 <p class="text-slate-500 font-medium">باقات تحاليل شاملة تم اختيارها وتنسيقها بواسطة أطباء المعمل لمتابعة صحتك بأسعار مخفضة.</p>
             </div>
 
@@ -353,6 +524,72 @@ $workingHoursFriday = \App\Models\Setting::get('working_hours_friday', '02:00 PM
         </div>
     </section>
     @endif
+
+    <!-- FAQ Section for SEO & User Help -->
+    <section id="faq" class="py-20 md:py-28 bg-white" x-data="{ activeFaq: null }">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900">الأسئلة الشائعة حول معمل الرحمن للتحاليل الطبية بالخصوص</h2>
+                <p class="text-slate-500 font-medium">كل ما تود معرفته عن خدمات المعمل ومواعيد العمل وحجز الزيارات المنزلية في الخصوص.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-colors">
+                    <button @click="activeFaq = (activeFaq === 1 ? null : 1)" class="w-full p-6 text-right font-bold text-slate-800 flex justify-between items-center gap-4 bg-slate-50/50 hover:bg-slate-100/60 transition-colors">
+                        <span class="text-base sm:text-lg">أين يقع مقر معمل الرحمن للتحاليل الطبية بالخصوص؟</span>
+                        <svg class="w-5 h-5 text-teal-600 transform transition-transform" :class="activeFaq === 1 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="activeFaq === 1" x-collapse class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-white">
+                        يقع معمل الرحمن للتحاليل الطبية في <strong>{{ $labAddress }}</strong>، ونستقبل المراجعين طوال أيام الأسبوع لتقديم كافة الفحوصات والتحاليل المعملية بأعلى المعايير الدقيقة.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-colors">
+                    <button @click="activeFaq = (activeFaq === 2 ? null : 2)" class="w-full p-6 text-right font-bold text-slate-800 flex justify-between items-center gap-4 bg-slate-50/50 hover:bg-slate-100/60 transition-colors">
+                        <span class="text-base sm:text-lg">هل يوفر معمل الرحمن بالخصوص خدمة سحب العينات والزيارات المنزلية؟</span>
+                        <svg class="w-5 h-5 text-teal-600 transform transition-transform" :class="activeFaq === 2 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="activeFaq === 2" x-collapse class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-white">
+                        نعم، يوفر <strong>معمل الرحمن الخصوص</strong> خدمة سحب العينات والزيارات المنزلية المجانية لكبار السن والمرضى في كافة أرجاء مدينة الخصوص وضواحيها. يمكنك حجز الزيارة عبر الاتصال أو الواتساب على رقم الزيارات المنزلية: <strong>{{ $phoneHomeVisits }}</strong>.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-colors">
+                    <button @click="activeFaq = (activeFaq === 3 ? null : 3)" class="w-full p-6 text-right font-bold text-slate-800 flex justify-between items-center gap-4 bg-slate-50/50 hover:bg-slate-100/60 transition-colors">
+                        <span class="text-base sm:text-lg">ما هي مواعيد عمل معمل الرحمن في الخصوص؟</span>
+                        <svg class="w-5 h-5 text-teal-600 transform transition-transform" :class="activeFaq === 3 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="activeFaq === 3" x-collapse class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-white">
+                        نعمل لخدمتكم طوال الأسبوع: <br/>
+                        • من السبت إلى الخميس: <strong>{{ $workingHoursSatThu }}</strong><br/>
+                        • يوم الجمعة: <strong>{{ $workingHoursFriday }}</strong>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-colors">
+                    <button @click="activeFaq = (activeFaq === 4 ? null : 4)" class="w-full p-6 text-right font-bold text-slate-800 flex justify-between items-center gap-4 bg-slate-50/50 hover:bg-slate-100/60 transition-colors">
+                        <span class="text-base sm:text-lg">كيف أستلم نتيجة التحاليل من معمل الرحمن؟</span>
+                        <svg class="w-5 h-5 text-teal-600 transform transition-transform" :class="activeFaq === 4 ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="activeFaq === 4" x-collapse class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-white">
+                        بإمكانك استلام التقرير الورقي المعتمد مباشرة من مقر المعمل بالخصوص، أو استلام تقرير PDF فوري عالي الجودة عبر رسائل تطبيق الواتساب بمجرد اعتماد النتيجة من الطبيب المشرف.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Contact Section -->
     <section id="contact" class="py-20 md:py-28 bg-gradient-to-br from-teal-900 to-slate-900 text-white relative overflow-hidden">

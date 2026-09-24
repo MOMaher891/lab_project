@@ -1,2 +1,13 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard
+Disallow: /patients
+Disallow: /visits
+Disallow: /tests
+Disallow: /offers
+Disallow: /settings
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+
+Sitemap: /sitemap.xml

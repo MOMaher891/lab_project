@@ -21,6 +21,12 @@ class ManageSettings extends Component
     public $management_info;
     public $disclaimer_notes;
     
+    // SEO Properties
+    public $seo_title;
+    public $seo_description;
+    public $seo_keywords;
+    public $google_site_verification;
+    
     public $logo;
     public $digital_signature;
     
@@ -29,17 +35,22 @@ class ManageSettings extends Component
 
     public function mount()
     {
-        $this->lab_name_ar = Setting::get('lab_name_ar', 'معمل الرحمن');
+        $this->lab_name_ar = Setting::get('lab_name_ar', 'معمل الرحمن للتحاليل الطبية');
         $this->lab_name_en = Setting::get('lab_name_en', 'Al-Rahman Lab');
-        $this->phone_inquiries = Setting::get('phone_inquiries');
-        $this->phone_home_visits = Setting::get('phone_home_visits');
-        $this->lab_address = Setting::get('lab_address', 'شارع التحرير، وسط البلد، أمام المقر الرئيسي لبنك مصر.');
+        $this->phone_inquiries = Setting::get('phone_inquiries', '01146788020');
+        $this->phone_home_visits = Setting::get('phone_home_visits', '01146788020');
+        $this->lab_address = Setting::get('lab_address', 'الخصوص - شارع الخصوص العمومي، محافظة القليوبية');
         $this->working_hours_sat_thu = Setting::get('working_hours_sat_thu', '09:00 AM - 11:00 PM');
         $this->working_hours_friday = Setting::get('working_hours_friday', '02:00 PM - 10:00 PM');
         $this->instapay_details = Setting::get('instapay_details');
-        $this->management_info = Setting::get('management_info');
+        $this->management_info = Setting::get('management_info', 'د. ماهر محمد');
         $this->disclaimer_notes = Setting::get('disclaimer_notes');
         
+        $this->seo_title = Setting::get('seo_title', 'معمل الرحمن للتحاليل الطبية - الخصوص | دقة وسرعة في النتائج وزيارات منزلية');
+        $this->seo_description = Setting::get('seo_description', 'معمل الرحمن للتحاليل الطبية بالخصوص - أفضل معمل تحاليل طبية في الخصوص والقليوبية تحت إشراف نخبة من الأطباء المتخصصين. نتائج دقيقة، باقات تحاليل شاملة، وسحب عينات وزيارات منزلية مجانية.');
+        $this->seo_keywords = Setting::get('seo_keywords', 'معمل الرحمن للتحاليل الطبية, معمل الرحمن الخصوص, معمل تحاليل في الخصوص, معمل الرحمن, معامل الخصوص, تحاليل طبية الخصوص, تحاليل دم الخصوص, زيارات منزلية للتحاليل بالخصوص, دكتور تحاليل الخصوص, باقات تحاليل الخصوص');
+        $this->google_site_verification = Setting::get('google_site_verification', '');
+
         $this->existing_logo = Setting::get('lab_logo');
         $this->existing_signature = Setting::get('digital_signature');
     }
@@ -56,6 +67,11 @@ class ManageSettings extends Component
         Setting::set('instapay_details', $this->instapay_details);
         Setting::set('management_info', $this->management_info);
         Setting::set('disclaimer_notes', $this->disclaimer_notes);
+
+        Setting::set('seo_title', $this->seo_title);
+        Setting::set('seo_description', $this->seo_description);
+        Setting::set('seo_keywords', $this->seo_keywords);
+        Setting::set('google_site_verification', $this->google_site_verification);
 
         if ($this->logo) {
             $path = $this->logo->store('settings', 'public');

@@ -24,6 +24,22 @@ use App\Livewire\Offers\ManageOffers;
 // Public Client-Facing Landing Page
 Route::view('/', 'welcome')->name('home');
 
+// Dynamic Sitemap for Search Engine Crawlers (Googlebot, Bingbot)
+Route::get('/sitemap.xml', function () {
+    $content = '<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>' . url('/') . '</loc>
+        <lastmod>' . date('Y-m-d') . '</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+</urlset>';
+
+    return response($content, 200)
+        ->header('Content-Type', 'application/xml; charset=utf-8');
+})->name('sitemap');
+
 // Authenticated Medical Staff Portal
 Route::middleware(['auth'])->group(function () {
 

@@ -99,6 +99,51 @@
             </div>
         </div>
 
+        <!-- SEO & Search Engine Optimization Card -->
+        <div class="bg-white border border-slate-100 shadow-sm rounded-2xl overflow-hidden">
+            <div class="px-6 py-5 border-b border-slate-50 bg-slate-50/50 flex items-center justify-between">
+                <div class="text-right">
+                    <h3 class="text-lg font-bold text-slate-800 font-arabic flex items-center gap-2">
+                        <svg class="w-5 h-5 text-teal-600 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        تهيئة محركات البحث (SEO) والظهور في جوجل
+                    </h3>
+                    <p class="text-xs text-slate-500 font-arabic mt-1">تساعد هذه البيانات في ظهور المعمل بالمراتب الأولى عند بحث العملاء في جوجل عن (معمل الرحمن للتحاليل الطبية / معمل الرحمن الخصوص).</p>
+                </div>
+            </div>
+            
+            <div class="p-6 space-y-6 text-right">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">عنوان الموقع لمحركات البحث (Meta Title)</label>
+                    <input type="text" wire:model="seo_title" dir="rtl" placeholder="معمل الرحمن للتحاليل الطبية - الخصوص | دقة وسرعة في النتائج"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-arabic">
+                    <p class="text-xs text-slate-400 mt-1 font-arabic">العنوان الرئيسي الذي يظهر كنتيجة بحث في جوجل وفي شريط المتصفح.</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">الوصف المختصر للمعمل في جوجل (Meta Description)</label>
+                    <textarea wire:model="seo_description" rows="3" dir="rtl" placeholder="معمل الرحمن للتحاليل الطبية بالخصوص..."
+                              class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-arabic"></textarea>
+                    <p class="text-xs text-slate-400 mt-1 font-arabic">الوصف التوضيحي الذي يظهر تحت العنوان في نتائج بحث Google.</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">الكلمات المفتاحية والدلالية (Keywords)</label>
+                    <input type="text" wire:model="seo_keywords" dir="rtl" placeholder="معمل الرحمن للتحاليل الطبية, معمل الرحمن الخصوص, معمل تحاليل في الخصوص"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-arabic">
+                    <p class="text-xs text-slate-400 mt-1 font-arabic">افصل بين كل كلمة وأخرى بفاصلة ( , ).</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1 font-arabic">رمز إثبات ملكية جوجل (Google Site Verification Code)</label>
+                    <input type="text" wire:model="google_site_verification" dir="ltr" placeholder="google-site-verification=xxxxxxxxxxxx"
+                           class="block w-full rounded-xl border-slate-200 shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50 transition-colors font-sans text-right">
+                    <p class="text-xs text-slate-400 mt-1 font-arabic">كود التحقق الخاص بـ Google Search Console لتأكيد ملكية الموقع وأرشفته فوراً.</p>
+                </div>
+            </div>
+        </div>
+
         <!-- File Uploads Card -->
         <div class="bg-white border border-slate-100 shadow-sm rounded-2xl overflow-hidden">
             <div class="px-6 py-5 border-b border-slate-50 bg-slate-50/50 text-right">
