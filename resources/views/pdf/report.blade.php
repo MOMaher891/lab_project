@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html dir="ltr">
+
 <head>
     <meta charset="utf-8">
     <title>Lab Report #{{ $visit->visit_code ?: $visit->id }}</title>
@@ -320,9 +321,26 @@
             margin-top: 2px;
         }
 
+        .signature-container {
+            margin-top: 6px;
+        }
+
+        .signature-label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #475569;
+            vertical-align: middle;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
         .signature-img {
-            max-height: 45px;
-            margin-top: 4px;
+            height: 70px;
+            width: auto;
+            max-width: 250px;
+            vertical-align: middle;
+            display: inline-block;
+            margin-top: 2px;
         }
 
         .bottom-disclaimer {
@@ -336,6 +354,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- Header Section -->
@@ -354,9 +373,9 @@
             <!-- Center Logo -->
             <td style="width: 16%; text-align: center;">
                 @if($logo && file_exists(public_path('storage/' . $logo)))
-                    <img src="{{ public_path('storage/' . $logo) }}" class="logo-img">
+                <img src="{{ public_path('storage/' . $logo) }}" class="logo-img">
                 @else
-                    <div class="logo-placeholder">LAB</div>
+                <div class="logo-placeholder">LAB</div>
                 @endif
             </td>
 
@@ -388,7 +407,7 @@
         <tr>
             <td class="label">Age / Sex</td>
             <td class="value">
-                {{ $visit->patient->age }} {{ strtolower($visit->patient->age_unit) === 'years' ? 'Years' : (strtolower($visit->patient->age_unit) === 'months' ? 'Months' : 'Days') }} / 
+                {{ $visit->patient->age }} {{ strtolower($visit->patient->age_unit) === 'years' ? 'Years' : (strtolower($visit->patient->age_unit) === 'months' ? 'Months' : 'Days') }} /
                 {{ strtolower($visit->patient->gender) === 'male' ? 'Male (ذكر)' : 'Female (أنثى)' }}
             </td>
             <td class="label">Date & Time</td>
@@ -410,31 +429,31 @@
 
     <!-- Tests Results Loop -->
     @foreach($visit->visitTests as $vt)
-        <!-- Test Header Bar -->
-        <table class="test-section-header">
-            <tr>
-                <td style="text-align: left;">
-                    <span class="test-title-en">{{ $vt->test->name }}</span>
-                    @if($vt->test->arabic_name)
-                        <span class="test-title-ar">({{ $vt->test->arabic_name }})</span>
-                    @endif
-                </td>
-                <td style="text-align: right; width: 30%;">
-                    @if($vt->test->sample_type)
-                        <span class="test-meta-badge">Sample: {{ $vt->test->sample_type }}</span>
-                    @endif
-                </td>
-            </tr>
-        </table>
+    <!-- Test Header Bar -->
+    <table class="test-section-header">
+        <tr>
+            <td style="text-align: left;">
+                <span class="test-title-en">{{ $vt->test->name }}</span>
+                @if($vt->test->arabic_name)
+                <span class="test-title-ar">({{ $vt->test->arabic_name }})</span>
+                @endif
+            </td>
+            <td style="text-align: right; width: 30%;">
+                @if($vt->test->sample_type)
+                <span class="test-meta-badge">Sample: {{ $vt->test->sample_type }}</span>
+                @endif
+            </td>
+        </tr>
+    </table>
 
-        <!-- Specific Template -->
-        @if($vt->test->template_type === 'microbiology')
-            @include('pdf.templates.microbiology', ['vt' => $vt, 'visit' => $visit])
-        @elseif($vt->test->template_type === 'narrative')
-            @include('pdf.templates.narrative', ['vt' => $vt, 'visit' => $visit])
-        @else
-            @include('pdf.templates.standard', ['vt' => $vt, 'visit' => $visit])
-        @endif
+    <!-- Specific Template -->
+    @if($vt->test->template_type === 'microbiology')
+    @include('pdf.templates.microbiology', ['vt' => $vt, 'visit' => $visit])
+    @elseif($vt->test->template_type === 'narrative')
+    @include('pdf.templates.narrative', ['vt' => $vt, 'visit' => $visit])
+    @else
+    @include('pdf.templates.standard', ['vt' => $vt, 'visit' => $visit])
+    @endif
     @endforeach
 
     <!-- Footer & Doctor Signature Section -->
@@ -454,9 +473,10 @@
                     <div class="doctor-title">Medical Consultant / Consultant Pathologist</div>
                     <div class="doctor-name">{{ $managementInfo }}</div>
                     @if($signature && file_exists(public_path('storage/' . $signature)))
-                        <div>
-                            <img src="{{ public_path('storage/' . $signature) }}" class="signature-img">
-                        </div>
+                    <div class="signature-container">
+                        <span class="signature-label">Signature :</span>
+                        <img src="{{ public_path('storage/' . $signature) }}" class="signature-img" style="height: 70px; width: auto; vertical-align: middle;">
+                    </div>
                     @endif
                 </div>
             </td>
@@ -470,4 +490,5 @@
     </div>
 
 </body>
+
 </html>
