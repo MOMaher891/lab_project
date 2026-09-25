@@ -260,118 +260,45 @@
                 </div>
 
                 @else
-                <!-- STANDARD PARAMETER WORKSPACE: Mobile Cards + Desktop Table -->
-                
-                <!-- 1. MOBILE CARD VIEW (Phones & Small Screens) -->
-                <div class="block md:hidden space-y-3">
-                    @foreach($visitTest->test->parameters as $parameter)
-                    <div class="p-3.5 bg-slate-50/70 rounded-2xl border border-slate-100 space-y-2.5"
-                         x-data="{ 
-                            val: @entangle('results.'.$visitTest->id.'.'.$parameter->id),
-                            min: {{ $parameter->min_value ?? 'null' }},
-                            max: {{ $parameter->max_value ?? 'null' }},
-                            get isAbnormal() {
-                                if(this.val === '' || this.val === null) return false;
-                                if(this.min !== null && this.max !== null) {
-                                    let v = parseFloat(this.val);
-                                    return isNaN(v) ? false : (v < this.min || v > this.max);
-                                }
-                                return false;
-                            }
-                         }">
-                        <!-- Top Info: Name, Unit, Normal Range -->
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="text-right">
-                                <span class="font-black text-slate-800 text-sm font-sans block">{{ $parameter->name }}</span>
-                                <div class="flex items-center gap-1 text-[11px] text-slate-400 font-sans mt-0.5" dir="ltr">
-                                    <span>Normal:</span>
-                                    <span class="font-semibold text-slate-600">
-                                        @if($parameter->normal_range_text)
-                                            {{ $parameter->normal_range_text }}
-                                        @elseif($parameter->min_value !== null || $parameter->max_value !== null)
-                                            {{ $parameter->min_value ?? '0' }} - {{ $parameter->max_value ?? '∞' }}
-                                        @else
-                                            -
-                                        @endif
-                                    </span>
-                                </div>
-                            </div>
-                            @if($parameter->unit)
-                                <span class="bg-white px-2 py-0.5 rounded-lg border border-slate-200 text-slate-700 text-xs font-bold font-sans">
-                                    {{ $parameter->unit }}
-                                </span>
-                            @endif
-                        </div>
-
-                        <!-- Result Input Field -->
-                        <div class="relative">
-                            <input type="text"
-                                x-model="val"
-                                class="result-input focus:ring-teal-500 focus:border-teal-500 block w-full text-base rounded-xl border transition-all font-sans font-bold text-center py-2 px-3 shadow-xs"
-                                :class="isAbnormal ? 'border-rose-300 text-rose-900 bg-rose-50/90 focus:border-rose-500 focus:ring-rose-500' : 'border-slate-200 text-slate-800 bg-white'"
-                                @keydown.enter.prevent="focusNext($event.target)"
-                                @keydown.down.prevent="focusNext($event.target)"
-                                @keydown.up.prevent="focusPrev($event.target)"
-                                placeholder="أدخل النتيجة هنا...">
-
-                            <!-- Abnormal indicator badge -->
-                            <div x-show="isAbnormal" class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center text-rose-500 animate-pulse" title="خارج المعدل الطبيعي">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                            </div>
-                        </div>
-
-                        <!-- Parameter Comment Input -->
-                        <div>
-                            <input type="text"
-                                wire:model="parameterComments.{{ $visitTest->id }}.{{ $parameter->id }}"
-                                class="focus:ring-teal-500 focus:border-teal-500 block w-full text-xs rounded-xl border-slate-200 transition-all font-sans py-1.5 px-3 text-right bg-white/80 placeholder:text-slate-400 font-arabic"
-                                placeholder="ملاحظة على هذا العنصر (اختياري)...">
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-
-                <!-- 2. DESKTOP TABLE VIEW (Tablets & Desktop) -->
-                <div class="hidden md:block overflow-x-auto border border-slate-100 rounded-2xl">
+                <!-- STANDARD PARAMETER WORKSPACE -->
+                <div class="overflow-x-auto border border-slate-100 rounded-2xl">
                     <table class="min-w-full divide-y divide-slate-100 text-right">
-                        <thead class="bg-slate-50/40">
-                            <tr class="font-bold text-xs text-slate-450 tracking-wider">
-                                <th scope="col" class="px-6 py-4 w-1/4 text-right">اسم التحليل القياسي</th>
-                                <th scope="col" class="px-6 py-4 w-1/4 text-center">النتيجة (Value)</th>
-                                <th scope="col" class="px-6 py-4 w-1/6 text-right">الوحدة</th>
-                                <th scope="col" class="px-6 py-4 w-1/6 text-right">المعدل الطبيعي</th>
-                                <th scope="col" class="px-6 py-4 w-1/4 text-right">ملاحظة الطبيب على العنصر (Comment)</th>
+                        <thead class="bg-slate-50/60">
+                            <tr class="font-bold text-xs text-slate-500 tracking-wider">
+                                <th scope="col" class="px-5 py-3.5 w-1/4 text-right font-arabic">اسم التحليل القياسي</th>
+                                <th scope="col" class="px-5 py-3.5 w-1/4 text-center font-arabic">النتيجة (Value)</th>
+                                <th scope="col" class="px-5 py-3.5 w-1/6 text-right font-arabic">الوحدة</th>
+                                <th scope="col" class="px-5 py-3.5 w-1/6 text-right font-arabic">المعدل الطبيعي</th>
+                                <th scope="col" class="px-5 py-3.5 w-1/4 text-right font-arabic">ملاحظة الطبيب على العنصر (Comment)</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-slate-50">
                             @foreach($visitTest->test->parameters as $parameter)
-                            <tr class="hover:bg-slate-50/20 transition-colors">
+                            <tr class="hover:bg-slate-50/30 transition-colors">
                                 <!-- Parameter Name -->
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-slate-700 font-sans">
+                                <td class="px-5 py-3.5 whitespace-nowrap text-sm font-bold text-slate-800 font-sans">
                                     {{ $parameter->name }}
                                 </td>
 
                                 <!-- Result Input -->
-                                <td class="px-6 py-3 whitespace-nowrap"
+                                <td class="px-5 py-2.5 whitespace-nowrap"
                                     x-data="{ 
-                                                    val: @entangle('results.'.$visitTest->id.'.'.$parameter->id),
-                                                    min: {{ $parameter->min_value ?? 'null' }},
-                                                    max: {{ $parameter->max_value ?? 'null' }},
-                                                    get isAbnormal() {
-                                                        if(this.val === '' || this.val === null) return false;
-                                                        if(this.min !== null && this.max !== null) {
-                                                            let v = parseFloat(this.val);
-                                                            return isNaN(v) ? false : (v < this.min || v > this.max);
-                                                        }
-                                                        return false;
-                                                    }
-                                                }">
-                                    <div class="relative max-w-[200px] mx-auto">
+                                        val: @entangle('results.'.$visitTest->id.'.'.$parameter->id),
+                                        min: {{ $parameter->min_value ?? 'null' }},
+                                        max: {{ $parameter->max_value ?? 'null' }},
+                                        get isAbnormal() {
+                                            if(this.val === '' || this.val === null) return false;
+                                            if(this.min !== null && this.max !== null) {
+                                                let v = parseFloat(this.val);
+                                                return isNaN(v) ? false : (v < this.min || v > this.max);
+                                            }
+                                            return false;
+                                        }
+                                    }">
+                                    <div class="relative max-w-[190px] mx-auto">
                                         <input type="text"
                                             x-model="val"
-                                            class="result-input focus:ring-teal-500 focus:border-teal-500 block w-full sm:text-sm rounded-xl border-slate-200 transition-all font-sans font-bold text-center py-2.5 px-3"
+                                            class="result-input focus:ring-teal-500 focus:border-teal-500 block w-full sm:text-sm rounded-xl border transition-all font-sans font-bold text-center py-2 px-3 shadow-xs"
                                             :class="isAbnormal ? 'border-rose-300 text-rose-900 bg-rose-50/90 focus:border-rose-500 focus:ring-rose-500' : 'border-slate-200 text-slate-800 bg-white'"
                                             @keydown.enter.prevent="focusNext($event.target)"
                                             @keydown.down.prevent="focusNext($event.target)"
@@ -379,8 +306,8 @@
                                             placeholder="النتيجة">
 
                                         <!-- Abnormal indicator badge -->
-                                        <div x-show="isAbnormal" class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center text-rose-500 animate-pulse" title="خارج المعدل الطبيعي">
-                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <div x-show="isAbnormal" class="absolute left-2.5 top-1/2 -translate-y-1/2 flex items-center text-rose-500 animate-pulse" title="خارج المعدل الطبيعي">
+                                            <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20">
                                                 <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
                                             </svg>
                                         </div>
@@ -388,26 +315,26 @@
                                 </td>
 
                                 <!-- Unit -->
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 font-sans font-medium">
+                                <td class="px-5 py-3.5 whitespace-nowrap text-xs sm:text-sm text-slate-500 font-sans font-semibold">
                                     {{ $parameter->unit ?: '-' }}
                                 </td>
 
                                 <!-- Reference Range -->
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 font-sans font-medium">
+                                <td class="px-5 py-3.5 whitespace-nowrap text-xs sm:text-sm text-slate-500 font-sans font-semibold">
                                     @if($parameter->normal_range_text)
-                                    {{ $parameter->normal_range_text }}
+                                        {{ $parameter->normal_range_text }}
                                     @elseif($parameter->min_value !== null || $parameter->max_value !== null)
-                                    {{ $parameter->min_value ?? '0' }} - {{ $parameter->max_value ?? '∞' }}
+                                        {{ $parameter->min_value ?? '0' }} - {{ $parameter->max_value ?? '∞' }}
                                     @else
-                                    <span class="text-slate-300">-</span>
+                                        <span class="text-slate-300">-</span>
                                     @endif
                                 </td>
 
                                 <!-- Parameter Comment -->
-                                <td class="px-6 py-3 whitespace-nowrap">
+                                <td class="px-5 py-2.5 whitespace-nowrap">
                                     <input type="text"
                                         wire:model="parameterComments.{{ $visitTest->id }}.{{ $parameter->id }}"
-                                        class="focus:ring-teal-500 focus:border-teal-500 block w-full sm:text-xs rounded-xl border-slate-200 transition-all font-sans font-semibold py-2 px-3 text-right"
+                                        class="focus:ring-teal-500 focus:border-teal-500 block w-full sm:text-xs rounded-xl border-slate-200 transition-all font-sans font-semibold py-2 px-3 text-right bg-slate-50/50 focus:bg-white placeholder:text-slate-400 font-arabic"
                                         placeholder="ملاحظات على العنصر">
                                 </td>
                             </tr>
