@@ -261,7 +261,80 @@
 
                 @else
                 <!-- STANDARD PARAMETER WORKSPACE -->
-                <div class="overflow-x-auto border border-slate-100 rounded-2xl">
+                
+                <!-- 1. MOBILE CARD VIEW (Phones & Small Screens) -->
+                <div class="block sm:hidden space-y-3">
+                    @foreach($visitTest->test->parameters as $parameter)
+                    <div class="p-3.5 bg-slate-50/70 rounded-2xl border border-slate-100 shadow-xs"
+                         x-data="{ 
+                            val: @entangle('results.'.$visitTest->id.'.'.$parameter->id),
+                            min: {{ $parameter->min_value ?? 'null' }},
+                            max: {{ $parameter->max_value ?? 'null' }},
+                            get isAbnormal() {
+                                if(this.val === '' || this.val === null) return false;
+                                if(this.min !== null && this.max !== null) {
+                                    let v = parseFloat(this.val);
+                                    return isNaN(v) ? false : (v < this.min || v > this.max);
+                                }
+                                return false;
+                            }
+                         }">
+                        <!-- Parameter Header: Name, Unit -->
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div class="font-bold text-slate-800 text-sm font-sans">
+                                {{ $parameter->name }}
+                            </div>
+                            @if($parameter->unit)
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-white border border-slate-200 text-slate-600 font-sans">
+                                {{ $parameter->unit }}
+                            </span>
+                            @endif
+                        </div>
+
+                        <!-- Normal range info -->
+                        <div class="text-xs text-slate-500 mb-2.5 flex items-center justify-between font-arabic">
+                            <span>المعدل الطبيعي (Ref. Range):</span>
+                            <span class="font-bold text-slate-700 font-sans" dir="ltr">
+                                @if($parameter->normal_range_text)
+                                    {{ $parameter->normal_range_text }}
+                                @elseif($parameter->min_value !== null || $parameter->max_value !== null)
+                                    {{ $parameter->min_value ?? '0' }} - {{ $parameter->max_value ?? '∞' }}
+                                @else
+                                    -
+                                @endif
+                            </span>
+                        </div>
+
+                        <!-- Result Input & Abnormal Alert -->
+                        <div class="relative">
+                            <input type="text"
+                                x-model="val"
+                                class="result-input focus:ring-teal-500 focus:border-teal-500 block w-full text-base rounded-xl border transition-all font-sans font-bold text-center py-2.5 px-3 shadow-xs"
+                                :class="isAbnormal ? 'border-rose-300 text-rose-900 bg-rose-50/90 focus:border-rose-500 focus:ring-rose-500' : 'border-slate-200 text-slate-800 bg-white'"
+                                placeholder="أدخل النتيجة هنا...">
+
+                            <!-- Abnormal indicator badge -->
+                            <div x-show="isAbnormal" class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-rose-600 bg-rose-100/80 px-2 py-0.5 rounded-lg text-xs font-bold font-arabic" title="خارج المعدل الطبيعي">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>غير طبيعي</span>
+                            </div>
+                        </div>
+
+                        <!-- Parameter Comment Input -->
+                        <div class="mt-2">
+                            <input type="text"
+                                wire:model="parameterComments.{{ $visitTest->id }}.{{ $parameter->id }}"
+                                class="focus:ring-teal-500 focus:border-teal-500 block w-full text-xs rounded-xl border-slate-200 transition-all font-sans font-medium py-1.5 px-2.5 text-right bg-white placeholder:text-slate-400 font-arabic"
+                                placeholder="ملاحظة خاصة بهذا العنصر (اختياري)...">
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+
+                <!-- 2. DESKTOP TABLE VIEW (Tablets & Desktops >= 640px) -->
+                <div class="hidden sm:block overflow-x-auto border border-slate-100 rounded-2xl">
                     <table class="min-w-full divide-y divide-slate-100 text-right">
                         <thead class="bg-slate-50/60">
                             <tr class="font-bold text-xs text-slate-500 tracking-wider">
