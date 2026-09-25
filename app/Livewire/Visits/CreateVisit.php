@@ -27,6 +27,19 @@ class CreateVisit extends Component
 
     public $patient_search = '';
     public $test_search = '';
+    public $testLimit = 10;
+
+    public function getTotalMatchingTestsCountProperty()
+    {
+        $query = Test::where('is_active', true);
+        if ($this->test_search) {
+            $query->where(function($q) {
+                $q->where('name', 'like', '%' . $this->test_search . '%')
+                  ->orWhere('arabic_name', 'like', '%' . $this->test_search . '%');
+            });
+        }
+        return $query->count();
+    }
 
     public function getAvailableTestsProperty()
     {
@@ -37,7 +50,12 @@ class CreateVisit extends Component
                   ->orWhere('arabic_name', 'like', '%' . $this->test_search . '%');
             });
         }
-        return $query->orderBy('name')->get();
+        return $query->orderBy('name')->take($this->testLimit)->get();
+    }
+
+    public function loadMoreTests()
+    {
+        $this->testLimit += 10;
     }
 
     public function getPopularTestsProperty()
@@ -46,13 +64,14 @@ class CreateVisit extends Component
             ->withCount('visitTests')
             ->has('visitTests')
             ->orderBy('visit_tests_count', 'desc')
-            ->take(6)
+            ->take(8)
             ->get();
     }
 
     public function toggleTest($testId)
     {
-        $testId = (string) $testId;
+        $testId = (int) $testId;
+        $this->selected_tests = array_map('intval', (array) $this->selected_tests);
         if (in_array($testId, $this->selected_tests)) {
             $this->selected_tests = array_values(array_diff($this->selected_tests, [$testId]));
         } else {
@@ -61,9 +80,32 @@ class CreateVisit extends Component
         $this->amount_paid = $this->finalPrice;
     }
 
+    public function removeTest($testId)
+    {
+        $testId = (int) $testId;
+        $this->selected_tests = array_map('intval', (array) $this->selected_tests);
+        $this->selected_tests = array_values(array_diff($this->selected_tests, [$testId]));
+        $this->amount_paid = $this->finalPrice;
+    }
+
+    public function getSelectedTestsObjectsProperty()
+    {
+        if (empty($this->selected_tests)) {
+            return collect();
+        }
+        return Test::whereIn('id', $this->selected_tests)->get();
+    }
+
     public function updated($propertyName)
     {
-        if (str_starts_with($propertyName, 'selected_tests') || $propertyName === 'discount') {
+        if ($propertyName === 'test_search') {
+            $this->testLimit = 10;
+        }
+        if (str_starts_with($propertyName, 'selected_tests')) {
+            $this->selected_tests = array_map('intval', (array) $this->selected_tests);
+            $this->amount_paid = $this->finalPrice;
+        }
+        if ($propertyName === 'discount') {
             $this->amount_paid = $this->finalPrice;
         }
     }

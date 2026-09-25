@@ -1,11 +1,11 @@
-<div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8 font-sans text-right">
+<div class="w-full max-w-7xl mx-auto py-4 sm:py-8 px-4 sm:px-6 lg:px-8 font-sans text-right" dir="rtl">
     <!-- Header (Arabic) -->
-    <div class="mb-8 flex flex-col sm:flex-row-reverse justify-between items-start sm:items-end gap-4 text-right">
+    <div class="mb-5 sm:mb-8 flex flex-col sm:flex-row-reverse justify-between items-start sm:items-end gap-4 text-right">
         <div>
-            <h2 class="text-3xl font-black text-slate-800 tracking-tight font-arabic">العروض وباقات الخصم</h2>
-            <p class="mt-2 text-sm text-slate-500 font-arabic">إدارة باقات الفحوصات الدورية والخصومات والحملات التسويقية لمرضى المعمل.</p>
+            <h2 class="text-xl sm:text-3xl font-black text-slate-800 tracking-tight font-arabic">العروض وباقات الخصم</h2>
+            <p class="mt-1 text-xs sm:text-sm text-slate-500 font-arabic">إدارة باقات الفحوصات الدورية والخصومات والحملات التسويقية لمرضى المعمل.</p>
         </div>
-        <button wire:click="create()" class="inline-flex items-center px-5 py-3 border border-transparent shadow-md text-sm font-bold rounded-xl text-white bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-700 hover:to-blue-700 transition-all font-arabic">
+        <button wire:click="create()" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 border border-transparent shadow-md text-xs sm:text-sm font-bold rounded-xl text-white bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-700 hover:to-blue-700 transition-all font-arabic">
             <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
             إضافة باقة عرض جديدة
         </button>
@@ -20,32 +20,32 @@
     @endif
 
     <!-- Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         @foreach($offers as $offer)
-            <div class="bg-white border {{ $offer->is_active ? 'border-teal-100 shadow-sm' : 'border-slate-200 opacity-75' }} rounded-3xl p-6 relative overflow-hidden group hover:shadow-md transition-all">
+            <div class="bg-white border {{ $offer->is_active ? 'border-teal-100 shadow-xs' : 'border-slate-200 opacity-75' }} rounded-2xl sm:rounded-3xl p-4 sm:p-6 relative overflow-hidden group hover:shadow-md transition-all">
                 @if($offer->is_active)
-                    <div class="absolute top-0 left-0 bg-emerald-500 text-white text-[10px] font-bold px-3.5 py-1 rounded-br-2xl font-arabic">نشط حالياً</div>
+                    <div class="absolute top-0 left-0 bg-emerald-500 text-white text-[10px] font-bold px-3 py-0.5 rounded-br-2xl font-arabic">نشط حالياً</div>
                 @else
-                    <div class="absolute top-0 left-0 bg-slate-400 text-white text-[10px] font-bold px-3.5 py-1 rounded-br-2xl font-arabic">غير مفعل</div>
+                    <div class="absolute top-0 left-0 bg-slate-400 text-white text-[10px] font-bold px-3 py-0.5 rounded-br-2xl font-arabic">غير مفعل</div>
                 @endif
 
-                <div class="text-3xl font-black text-teal-600 font-sans mb-2">{{ $offer->discount_percentage }}% <span class="text-xs font-bold font-arabic text-teal-550">خصم</span></div>
-                <h3 class="text-lg font-bold text-slate-800 mb-2 font-arabic">{{ $offer->title }}</h3>
-                <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed mb-4 font-arabic">{{ $offer->description }}</p>
+                <div class="text-2xl sm:text-3xl font-black text-teal-600 font-sans mb-1.5">{{ $offer->discount_percentage }}% <span class="text-xs font-bold font-arabic text-teal-600">خصم</span></div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-1.5 font-arabic">{{ $offer->title }}</h3>
+                <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed mb-3 font-arabic">{{ $offer->description }}</p>
                 
-                <div class="text-[11px] text-slate-400 font-arabic mb-4 pt-3 border-t border-slate-50">
+                <div class="text-[11px] text-slate-400 font-arabic mb-3 pt-2.5 border-t border-slate-50">
                     @if($offer->start_date && $offer->end_date)
-                        <span>فترة الصلاحية: </span>
+                        <span>الصلاحية: </span>
                         <span class="font-sans font-bold text-slate-500">{{ $offer->start_date->format('Y/m/d') }} - {{ $offer->end_date->format('Y/m/d') }}</span>
                     @else
                         <span>عرض مستمر ودائم</span>
                     @endif
                 </div>
                 
-                <!-- Actions -->
-                <div class="flex justify-end gap-3 pt-4 border-t border-slate-50 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button wire:click="edit({{ $offer->id }})" class="text-teal-600 hover:text-teal-800 text-xs font-bold font-arabic">تعديل</button>
-                    <button wire:click="delete({{ $offer->id }})" class="text-rose-600 hover:text-rose-800 text-xs font-bold font-arabic" onclick="confirm('هل أنت متأكد من حذف هذه الباقة نهائياً؟') || event.stopImmediatePropagation()">حذف</button>
+                <!-- Actions: Always visible on mobile, hover on desktop -->
+                <div class="flex justify-end gap-3 pt-3 border-t border-slate-50 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                    <button wire:click="edit({{ $offer->id }})" class="px-3 py-1 bg-teal-50 text-teal-700 hover:bg-teal-100 rounded-lg text-xs font-bold font-arabic transition-colors">تعديل</button>
+                    <button wire:click="delete({{ $offer->id }})" class="px-3 py-1 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg text-xs font-bold font-arabic transition-colors" onclick="confirm('هل أنت متأكد من حذف هذه الباقة نهائياً؟') || event.stopImmediatePropagation()">حذف</button>
                 </div>
             </div>
         @endforeach

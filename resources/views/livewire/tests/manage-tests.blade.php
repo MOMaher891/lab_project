@@ -1,8 +1,8 @@
-<div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8 font-sans text-right">
+<div class="w-full max-w-7xl mx-auto py-4 sm:py-8 px-4 sm:px-6 lg:px-8 font-sans text-right" dir="rtl">
     <!-- Header (Arabic) -->
-    <div class="mb-8 text-right">
-        <h2 class="text-3xl font-black text-slate-800 tracking-tight font-arabic">إدارة التحاليل وقائمة الأسعار</h2>
-        <p class="mt-2 text-sm text-slate-500 font-arabic">تنظيم وإدارة كتالوج التحاليل الطبية والأسعار المعتمدة بالمعمل، وتعديلها دفعة واحدة.</p>
+    <div class="mb-5 sm:mb-8 text-right">
+        <h2 class="text-xl sm:text-3xl font-black text-slate-800 tracking-tight font-arabic">إدارة التحاليل وقائمة الأسعار</h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-500 font-arabic">تنظيم وإدارة كتالوج التحاليل الطبية والأسعار المعتمدة بالمعمل، وتعديلها دفعة واحدة.</p>
     </div>
 
     <!-- Success & Error Messages -->
@@ -39,35 +39,35 @@
         </div>
     @endif
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
         
         <!-- Left Column: Upload & Actions (RTL) -->
         <div class="space-y-6">
             <!-- Upload Card -->
-            <div class="bg-white border border-slate-100 shadow-sm rounded-2xl p-6">
-                <h3 class="text-lg font-bold text-slate-800 mb-3 font-arabic">استيراد وتحديث عبر إكسيل</h3>
-                <p class="text-xs text-slate-400 mb-5 leading-relaxed font-arabic">
-                    قم برفع ملف Excel (امتداد `.xlsx` أو `.csv`) لتحديث أو إدراج التحاليل دفعة واحدة. يجب أن يحتوي الملف على الأعمدة التالية بشكل متطابق: 
-                    <code class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-100 font-sans text-xs">NAME TEST</code> (الاسم بالإنجليزية)، 
-                    <code class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-100 font-sans text-xs">Arabic Name</code> (الاسم بالعربية)، 
-                    <code class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-100 font-sans text-xs">SAMPLE</code> (نوع العينة)، 
-                    <code class="bg-slate-50 px-1.5 py-0.5 rounded border border-slate-100 font-sans text-xs">price</code> (سعر التحليل).
+            <div class="bg-white border border-slate-100 shadow-xs rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+                <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-2 font-arabic">استيراد وتحديث عبر إكسيل</h3>
+                <p class="text-xs text-slate-400 mb-4 leading-relaxed font-arabic">
+                    قم برفع ملف Excel لتحديث أو إدراج التحاليل دفعة واحدة. يجب أن يحتوي الملف على: 
+                    <code class="bg-slate-50 px-1 py-0.5 rounded border border-slate-100 font-sans text-[11px]">NAME TEST</code>, 
+                    <code class="bg-slate-50 px-1 py-0.5 rounded border border-slate-100 font-sans text-[11px]">Arabic Name</code>, 
+                    <code class="bg-slate-50 px-1 py-0.5 rounded border border-slate-100 font-sans text-[11px]">SAMPLE</code>, 
+                    <code class="bg-slate-50 px-1 py-0.5 rounded border border-slate-100 font-sans text-[11px]">price</code>.
                 </p>
                 
-                <form wire:submit.prevent="importExcel" class="space-y-4">
+                <form wire:submit.prevent="importExcel" class="space-y-3">
                     <div x-data="{ isDropping: false }" 
                          @dragover.prevent="isDropping = true" 
                          @dragleave.prevent="isDropping = false" 
                          @drop.prevent="isDropping = false; $refs.fileInput.files = $event.dataTransfer.files; $refs.fileInput.dispatchEvent(new Event('change', { bubbles: true }))"
                          :class="isDropping ? 'border-teal-500 bg-teal-50/50' : 'border-slate-200 bg-white'"
-                         class="border-2 border-dashed rounded-2xl p-6 text-center transition-colors cursor-pointer hover:bg-slate-50/50"
+                         class="border-2 border-dashed rounded-2xl p-4 sm:p-6 text-center transition-colors cursor-pointer hover:bg-slate-50/50"
                          @click="$refs.fileInput.click()">
                         
-                        <svg class="mx-auto h-12 w-12 text-teal-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 48 48">
+                        <svg class="mx-auto h-8 w-8 sm:h-10 sm:w-10 text-teal-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 48 48">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" />
                         </svg>
                         
-                        <div class="text-sm text-teal-600 font-bold font-arabic">
+                        <div class="text-xs sm:text-sm text-teal-600 font-bold font-arabic">
                             @if($excelFile)
                                 {{ $excelFile->getClientOriginalName() }}
                             @else
@@ -80,7 +80,7 @@
                     </div>
 
                     <button type="submit" @if(!$excelFile) disabled @endif
-                            class="w-full inline-flex justify-center py-3 px-4 border border-transparent shadow-md text-sm font-bold rounded-xl text-white bg-teal-600 hover:bg-teal-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition-colors focus:outline-none font-arabic">
+                            class="w-full inline-flex justify-center py-2.5 sm:py-3 px-4 border border-transparent shadow-md text-xs sm:text-sm font-bold rounded-xl text-white bg-teal-600 hover:bg-teal-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition-colors focus:outline-none font-arabic">
                         <span wire:loading.remove wire:target="importExcel">بدء استيراد وتحديث البيانات</span>
                         <span wire:loading wire:target="importExcel" class="flex items-center">
                             <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
@@ -93,28 +93,60 @@
 
         <!-- Right Column: Table (RTL Table) -->
         <div class="lg:col-span-2">
-            <div class="bg-white border border-slate-100 shadow-sm rounded-2xl overflow-hidden">
-                <div class="p-4 border-b border-slate-50 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="bg-white border border-slate-100 shadow-xs rounded-2xl sm:rounded-3xl overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-center gap-3">
                     <!-- Search Input & Add Button -->
                     <div class="w-full sm:w-2/3 flex gap-2">
-                        <button type="button" wire:click="openCreateModal" class="inline-flex items-center justify-center px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex-row-reverse gap-1.5 font-arabic">
+                        <button type="button" wire:click="openCreateModal" class="inline-flex items-center justify-center px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl shadow-xs transition-all gap-1.5 font-arabic flex-shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
                             إضافة جديد
                         </button>
-                        <div class="flex-1 relative rounded-md shadow-sm">
-                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
-                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <div class="flex-1 relative rounded-xl shadow-xs">
+                            <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                                <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                             </div>
-                            <input type="text" wire:model.live.debounce.300ms="search" class="focus:ring-teal-500 focus:border-teal-500 block w-full pr-10 pl-4 py-2 sm:text-sm border-slate-200 rounded-xl transition-colors font-arabic" placeholder="ابحث باسم التحليل بالإنجليزية أو العربية...">
+                            <input type="text" wire:model.live.debounce.300ms="search" class="focus:ring-teal-500 focus:border-teal-500 block w-full pr-10 pl-4 py-2.5 text-xs sm:text-sm border-slate-200 rounded-xl transition-colors font-arabic" placeholder="ابحث باسم التحليل...">
                         </div>
                     </div>
-                    <span class="text-xs font-bold bg-teal-50 border border-teal-100 text-teal-700 px-3 py-1 rounded-lg font-arabic flex items-center gap-1">
+                    <div class="text-xs sm:text-sm font-bold text-slate-500 font-arabic flex items-center justify-between w-full sm:w-auto gap-2">
                         <span>إجمالي التحاليل:</span>
-                        <span class="font-sans font-black">{{ $tests->total() }}</span>
-                    </span>
+                        <span class="font-sans text-teal-700 bg-teal-50 px-3 py-1 rounded-lg border border-teal-100 font-black">{{ $tests->total() }}</span>
+                    </div>
                 </div>
                 
-                <div class="overflow-x-auto">
+                <!-- 1. Mobile Cards View for Tests -->
+                <div class="block sm:hidden p-4 space-y-3">
+                    @forelse($tests as $test)
+                        <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 space-y-3 text-right shadow-xs">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="text-sm font-black text-slate-800 font-sans leading-snug">{{ $test->name }}</div>
+                                    @if($test->arabic_name)
+                                        <div class="text-xs text-slate-500 font-arabic mt-1 font-semibold">{{ $test->arabic_name }}</div>
+                                    @endif
+                                </div>
+                                <span class="font-black text-teal-700 text-xs font-sans bg-teal-50 px-2.5 py-1 rounded-xl border border-teal-100 flex-shrink-0">
+                                    EGP {{ number_format($test->price, 0) }}
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between pt-2.5 border-t border-slate-200/70 text-xs">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="bg-white text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200/80 font-arabic text-[11px] font-semibold">{{ $test->sample_type ?? 'عينة غير محددة' }}</span>
+                                    <span class="bg-white text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200/80 font-arabic text-[11px] font-semibold">{{ $test->category->name ?? 'عام' }}</span>
+                                </div>
+                                <button type="button" wire:click="editTest({{ $test->id }})" class="inline-flex items-center gap-1 text-blue-700 hover:text-blue-800 bg-blue-50 px-3 py-1.5 rounded-xl border border-blue-200/70 font-arabic font-bold text-xs shadow-2xs transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                    تعديل
+                                </button>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="py-12 text-center text-slate-400 font-arabic text-xs">لا يوجد تحاليل مسجلة</div>
+                    @endforelse
+                </div>
+
+                <!-- 2. Desktop Table View for Tests -->
+                <div class="hidden sm:block overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-100 text-right">
                         <thead class="bg-slate-50/50">
                             <tr class="font-arabic font-bold text-xs text-slate-400">
@@ -177,7 +209,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/50">
+                <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-slate-100 bg-slate-50/50">
                     {{ $tests->links() }}
                 </div>
             </div>
