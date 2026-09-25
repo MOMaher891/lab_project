@@ -26,7 +26,7 @@
 
     <!-- Modal Backdrop -->
     <div x-show="isOpen" x-transition.opacity
-         class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm"
+         class="fixed inset-0 z-[80] bg-slate-950/70 backdrop-blur-sm"
          style="display: none;"></div>
 
     <!-- Modal Content -->
@@ -37,7 +37,7 @@
          x-transition:leave="transition ease-in duration-200"
          x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
          x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-         class="fixed inset-0 z-50 overflow-y-auto"
+         class="fixed inset-0 z-[80] overflow-y-auto"
          style="display: none;">
          
         <div class="flex min-h-full items-start justify-center pt-20 px-4 pb-4 sm:p-0">

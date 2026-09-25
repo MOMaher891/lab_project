@@ -32,7 +32,7 @@
                 @endif
 
                 <!-- Page Content -->
-                <main class="flex-1 p-6 lg:p-8">
+                <main class="flex-1 p-3 sm:p-6 lg:p-8 min-w-0 overflow-x-hidden">
                     {{ $slot }}
                 </main>
             </div>

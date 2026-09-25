@@ -193,7 +193,7 @@ new class extends Component
         class="md:hidden fixed inset-y-0 right-0 w-64 bg-slate-900 text-white p-6 shadow-2xl z-50 flex flex-col justify-between"
         style="display: none;">
 
-        <div class="space-y-8">
+        <div class="space-y-6">
             <div class="flex items-center justify-between border-b border-slate-800 pb-5">
                 <div class="flex items-center gap-2">
                     <x-application-logo class="w-8 h-8 text-teal-400" />
@@ -204,6 +204,11 @@ new class extends Component
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
+            </div>
+
+            <!-- Quick Search inside Mobile Drawer -->
+            <div>
+                <livewire:global-search wire:key="mobile-drawer-search" />
             </div>
 
             <!-- Navigation Links on mobile -->

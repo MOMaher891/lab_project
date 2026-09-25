@@ -260,8 +260,81 @@
                 </div>
 
                 @else
-                <!-- STANDARD PARAMETER TABLE WORKSPACE -->
-                <div class="overflow-x-auto border border-slate-100 rounded-2xl">
+                <!-- STANDARD PARAMETER WORKSPACE: Mobile Cards + Desktop Table -->
+                
+                <!-- 1. MOBILE CARD VIEW (Phones & Small Screens) -->
+                <div class="block md:hidden space-y-3">
+                    @foreach($visitTest->test->parameters as $parameter)
+                    <div class="p-3.5 bg-slate-50/70 rounded-2xl border border-slate-100 space-y-2.5"
+                         x-data="{ 
+                            val: @entangle('results.'.$visitTest->id.'.'.$parameter->id),
+                            min: {{ $parameter->min_value ?? 'null' }},
+                            max: {{ $parameter->max_value ?? 'null' }},
+                            get isAbnormal() {
+                                if(this.val === '' || this.val === null) return false;
+                                if(this.min !== null && this.max !== null) {
+                                    let v = parseFloat(this.val);
+                                    return isNaN(v) ? false : (v < this.min || v > this.max);
+                                }
+                                return false;
+                            }
+                         }">
+                        <!-- Top Info: Name, Unit, Normal Range -->
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="text-right">
+                                <span class="font-black text-slate-800 text-sm font-sans block">{{ $parameter->name }}</span>
+                                <div class="flex items-center gap-1 text-[11px] text-slate-400 font-sans mt-0.5" dir="ltr">
+                                    <span>Normal:</span>
+                                    <span class="font-semibold text-slate-600">
+                                        @if($parameter->normal_range_text)
+                                            {{ $parameter->normal_range_text }}
+                                        @elseif($parameter->min_value !== null || $parameter->max_value !== null)
+                                            {{ $parameter->min_value ?? '0' }} - {{ $parameter->max_value ?? '∞' }}
+                                        @else
+                                            -
+                                        @endif
+                                    </span>
+                                </div>
+                            </div>
+                            @if($parameter->unit)
+                                <span class="bg-white px-2 py-0.5 rounded-lg border border-slate-200 text-slate-700 text-xs font-bold font-sans">
+                                    {{ $parameter->unit }}
+                                </span>
+                            @endif
+                        </div>
+
+                        <!-- Result Input Field -->
+                        <div class="relative">
+                            <input type="text"
+                                x-model="val"
+                                class="result-input focus:ring-teal-500 focus:border-teal-500 block w-full text-base rounded-xl border transition-all font-sans font-bold text-center py-2 px-3 shadow-xs"
+                                :class="isAbnormal ? 'border-rose-300 text-rose-900 bg-rose-50/90 focus:border-rose-500 focus:ring-rose-500' : 'border-slate-200 text-slate-800 bg-white'"
+                                @keydown.enter.prevent="focusNext($event.target)"
+                                @keydown.down.prevent="focusNext($event.target)"
+                                @keydown.up.prevent="focusPrev($event.target)"
+                                placeholder="أدخل النتيجة هنا...">
+
+                            <!-- Abnormal indicator badge -->
+                            <div x-show="isAbnormal" class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center text-rose-500 animate-pulse" title="خارج المعدل الطبيعي">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Parameter Comment Input -->
+                        <div>
+                            <input type="text"
+                                wire:model="parameterComments.{{ $visitTest->id }}.{{ $parameter->id }}"
+                                class="focus:ring-teal-500 focus:border-teal-500 block w-full text-xs rounded-xl border-slate-200 transition-all font-sans py-1.5 px-3 text-right bg-white/80 placeholder:text-slate-400 font-arabic"
+                                placeholder="ملاحظة على هذا العنصر (اختياري)...">
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+
+                <!-- 2. DESKTOP TABLE VIEW (Tablets & Desktop) -->
+                <div class="hidden md:block overflow-x-auto border border-slate-100 rounded-2xl">
                     <table class="min-w-full divide-y divide-slate-100 text-right">
                         <thead class="bg-slate-50/40">
                             <tr class="font-bold text-xs text-slate-450 tracking-wider">
@@ -348,19 +421,19 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 border-t border-slate-100 pt-6">
                     <!-- General Notes -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-400 mb-1.5">ملاحظات الطبيب وتوصيات التقرير (Doctor's General Notes)</label>
+                        <label class="block text-xs font-bold text-slate-400 mb-1.5 font-arabic">ملاحظات الطبيب وتوصيات التقرير (Doctor's General Notes)</label>
                         <textarea wire:model="visitTestNotes.{{ $visitTest->id }}"
-                            rows="3"
-                            class="focus:ring-teal-500 focus:border-teal-500 block w-full sm:text-sm rounded-xl border-slate-200 transition-all font-sans font-semibold py-2.5 px-3 text-right"
+                            rows="2"
+                            class="focus:ring-teal-500 focus:border-teal-500 block w-full sm:text-sm rounded-xl border-slate-200 transition-all font-sans font-semibold py-2 px-3 text-right"
                             placeholder="أضف ملاحظات أو توجيهات عامة تظهر بأسفل نتيجة هذا الفحص..."></textarea>
                     </div>
 
                     <!-- Custom Diagnosis -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-400 mb-1.5">التشخيص النهائي والاستنتاج (Conclusion / Final Diagnosis)</label>
+                        <label class="block text-xs font-bold text-slate-400 mb-1.5 font-arabic">التشخيص النهائي والاستنتاج (Conclusion / Final Diagnosis)</label>
                         <textarea wire:model="visitTestDiagnosis.{{ $visitTest->id }}"
-                            rows="3"
-                            class="focus:ring-teal-500 focus:border-teal-500 block w-full sm:text-sm rounded-xl border-slate-200 transition-all font-sans font-semibold py-2.5 px-3 text-right"
+                            rows="2"
+                            class="focus:ring-teal-500 focus:border-teal-500 block w-full sm:text-sm rounded-xl border-slate-200 transition-all font-sans font-semibold py-2 px-3 text-right"
                             placeholder="اكتب التشخيص الإكلينيكي أو الاستنتاج النهائي للفحص..."></textarea>
                     </div>
                 </div>
@@ -369,25 +442,26 @@
         @endforeach
 
         <!-- Action Footer -->
-        <div class="sticky bottom-6 z-20 mt-10 p-4 rounded-2xl bg-white/95 backdrop-blur-md shadow-2xl border border-slate-200 flex items-center justify-between flex-row-reverse gap-4">
-            <button type="submit" class="inline-flex justify-center items-center py-3.5 px-8 border border-transparent shadow-lg shadow-teal-600/30 text-base font-black rounded-xl text-white bg-teal-600 hover:bg-teal-700 active:bg-teal-800 focus:outline-none focus:ring-4 focus:ring-teal-500/30 transition-all duration-200 transform hover:-translate-y-0.5 font-arabic cursor-pointer">
-                <svg class="w-5 h-5 ml-2 text-teal-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="sticky bottom-3 sm:bottom-6 z-30 mt-6 sm:mt-10 p-3 sm:p-4 rounded-2xl bg-white/95 backdrop-blur-md shadow-2xl border border-slate-200 flex items-center justify-between flex-row-reverse gap-2 sm:gap-4">
+            <button type="submit" class="inline-flex justify-center items-center py-2.5 sm:py-3.5 px-4 sm:px-8 border border-transparent shadow-lg shadow-teal-600/30 text-xs sm:text-base font-black rounded-xl text-white bg-teal-600 hover:bg-teal-700 active:bg-teal-800 focus:outline-none focus:ring-4 focus:ring-teal-500/30 transition-all duration-200 font-arabic cursor-pointer flex-1 sm:flex-initial">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 ml-1.5 sm:ml-2 text-teal-100 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
                 </svg>
-                <span>حفظ واعتماد جميع النتائج</span>
+                <span>حفظ واعتماد النتائج</span>
             </button>
 
-            <div class="flex items-center gap-3">
-                <a href="{{ route('patients.timeline', $visit->patient_id) }}" class="inline-flex justify-center items-center py-3.5 px-6 border border-slate-200 text-base font-bold rounded-xl text-slate-700 bg-white hover:bg-slate-50 transition-colors font-arabic">
+            <div class="flex items-center gap-2">
+                <a href="{{ route('patients.timeline', $visit->patient_id) }}" class="inline-flex justify-center items-center py-2.5 sm:py-3.5 px-3 sm:px-6 border border-slate-200 text-xs sm:text-base font-bold rounded-xl text-slate-700 bg-white hover:bg-slate-50 transition-colors font-arabic">
                     إلغاء
                 </a>
 
                 @if($visit->status === 'completed')
-                <a href="{{ route('visits.report', $visit->id) }}" target="_blank" class="inline-flex justify-center items-center py-3.5 px-6 border border-teal-200 text-base font-bold rounded-xl text-teal-700 bg-teal-50 hover:bg-teal-100 transition-colors font-arabic">
-                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <a href="{{ route('visits.report', $visit->id) }}" target="_blank" class="inline-flex justify-center items-center py-2.5 sm:py-3.5 px-3 sm:px-6 border border-teal-200 text-xs sm:text-base font-bold rounded-xl text-teal-700 bg-teal-50 hover:bg-teal-100 transition-colors font-arabic">
+                    <svg class="w-4 h-4 ml-1 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
                     </svg>
-                    طباعة التقرير (PDF)
+                    <span class="hidden sm:inline">طباعة التقرير</span>
+                    <span class="sm:hidden">طباعة</span>
                 </a>
                 @endif
             </div>
