@@ -6,14 +6,14 @@
     <title>Lab Report #{{ $visit->visit_code ?: $visit->id }}</title>
     <style>
         @page {
-            margin: 12mm 10mm 15mm 10mm;
+            margin: 6mm 8mm 12mm 8mm;
         }
 
         body {
             font-family: 'DejaVu Sans', sans-serif;
             font-size: 11px;
             color: #1e293b;
-            line-height: 1.4;
+            line-height: 1.35;
             background-color: #ffffff;
             margin: 0;
             padding: 0;
@@ -23,7 +23,7 @@
         .header-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
         .header-table td {
@@ -32,7 +32,7 @@
         }
 
         .lab-brand-en {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             color: #0f766e;
             text-transform: uppercase;
@@ -40,7 +40,7 @@
         }
 
         .lab-brand-ar {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: bold;
             color: #0f172a;
         }
@@ -55,13 +55,13 @@
         .lab-contact-info {
             font-size: 8.5px;
             color: #475569;
-            margin-top: 3px;
-            line-height: 1.3;
+            margin-top: 2px;
+            line-height: 1.25;
         }
 
         .logo-img {
-            max-height: 65px;
-            max-width: 110px;
+            max-height: 55px;
+            max-width: 100px;
         }
 
         .logo-placeholder {
@@ -69,18 +69,18 @@
             background-color: #0f766e;
             color: #ffffff;
             font-weight: bold;
-            font-size: 20px;
-            width: 50px;
-            height: 50px;
-            line-height: 50px;
+            font-size: 18px;
+            width: 46px;
+            height: 46px;
+            line-height: 46px;
             text-align: center;
-            border-radius: 10px;
+            border-radius: 8px;
         }
 
         .header-divider {
             height: 3px;
             background-color: #0f766e;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
             border-radius: 2px;
         }
 
@@ -88,14 +88,14 @@
         .patient-card {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 15px;
+            margin-bottom: 8px;
             background-color: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
         }
 
         .patient-card td {
-            padding: 6px 10px;
+            padding: 4px 8px;
             font-size: 10px;
             border: 1px solid #e2e8f0;
             vertical-align: middle;
@@ -115,7 +115,7 @@
         }
 
         .patient-name-val {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: bold;
             color: #0f766e;
         }
@@ -124,7 +124,7 @@
             display: inline-block;
             background-color: #0f766e;
             color: #ffffff;
-            font-size: 9px;
+            font-size: 9.5px;
             font-weight: bold;
             padding: 2px 6px;
             border-radius: 3px;
@@ -134,25 +134,25 @@
         .test-section-header {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 14px;
-            margin-bottom: 6px;
+            margin-top: 8px;
+            margin-bottom: 4px;
             background-color: #f1f5f9;
             border-left: 4px solid #0f766e;
         }
 
         .test-section-header td {
-            padding: 6px 10px;
+            padding: 4px 8px;
             vertical-align: middle;
         }
 
         .test-title-en {
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: bold;
             color: #0f172a;
         }
 
         .test-title-ar {
-            font-size: 11px;
+            font-size: 11.5px;
             color: #475569;
             font-weight: normal;
         }
@@ -162,7 +162,7 @@
             color: #0f766e;
             font-weight: bold;
             background-color: #ccfbf1;
-            padding: 2px 6px;
+            padding: 2px 5px;
             border-radius: 3px;
             border: 1px solid #99f6e4;
         }
@@ -171,7 +171,7 @@
         .results-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         .results-table th {
@@ -181,14 +181,14 @@
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 0.3px;
-            padding: 6px 8px;
+            padding: 4px 7px;
             border: 1px solid #0f766e;
             text-align: left;
         }
 
         .results-table td {
-            padding: 6px 8px;
-            font-size: 10px;
+            padding: 4px 7px;
+            font-size: 10.5px;
             border: 1px solid #e2e8f0;
             vertical-align: middle;
         }
@@ -211,7 +211,7 @@
 
         .result-val {
             font-weight: bold;
-            font-size: 11px;
+            font-size: 11.5px;
             color: #0f172a;
         }
 
@@ -228,64 +228,65 @@
         .flag-high {
             color: #b91c1c;
             font-weight: bold;
-            font-size: 8.5px;
+            font-size: 9px;
         }
 
         .flag-low {
             color: #2563eb;
             font-weight: bold;
-            font-size: 8.5px;
+            font-size: 9px;
         }
 
         .flag-normal {
             color: #16a34a;
             font-weight: 500;
-            font-size: 8.5px;
+            font-size: 9px;
         }
 
         /* Doctor Notes & Diagnosis Boxes */
         .doctor-box {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 8px;
-            margin-bottom: 10px;
+            margin-top: 6px;
+            margin-bottom: 8px;
         }
 
         .doctor-notes-card {
             background-color: #f0fdfa;
             border: 1px solid #99f6e4;
             border-left: 3px solid #0d9488;
-            padding: 7px 10px;
+            padding: 6px 8px;
             border-radius: 4px;
             font-size: 9.5px;
             color: #134e4a;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .doctor-diagnosis-card {
             background-color: #eef2ff;
             border: 1px solid #c7d2fe;
             border-left: 3px solid #4f46e5;
-            padding: 7px 10px;
+            padding: 6px 8px;
             border-radius: 4px;
             font-size: 9.5px;
             color: #312e81;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .box-title {
             font-weight: bold;
             font-size: 9.5px;
             text-transform: uppercase;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
             display: block;
         }
 
         /* Footer & Signatures */
         .footer-wrapper {
-            margin-top: 20px;
+            margin-top: 15px;
             width: 100%;
             border-collapse: collapse;
+            page-break-inside: avoid;
         }
 
         .footer-wrapper td {
@@ -296,61 +297,65 @@
         .auth-seal {
             border: 1px dashed #cbd5e1;
             background-color: #f8fafc;
-            padding: 8px 12px;
+            padding: 6px 10px;
             border-radius: 6px;
             font-size: 8.5px;
             color: #64748b;
-            line-height: 1.4;
+            line-height: 1.35;
         }
 
         .signature-box {
             text-align: right;
-            padding-right: 15px;
+            padding-right: 5px;
         }
 
         .signature-box .doctor-title {
-            font-size: 10px;
+            font-size: 12px;
             font-weight: bold;
             color: #0f172a;
         }
 
         .signature-box .doctor-name {
-            font-size: 11px;
+            font-size: 15px;
             font-weight: bold;
             color: #0f766e;
             margin-top: 2px;
         }
 
         .signature-container {
-            margin-top: 6px;
+            margin-top: 100px;
         }
 
         .signature-label {
-            font-size: 11px;
+            font-size: 13px;
             font-weight: bold;
             color: #475569;
             vertical-align: middle;
             display: inline-block;
-            margin-right: 6px;
+            margin-right: 8px;
         }
 
         .signature-img {
-            height: 70px;
+            height: 180px;
+            max-height: 200px;
             width: auto;
-            max-width: 250px;
+            max-width: 360px;
             vertical-align: middle;
             display: inline-block;
-            margin-top: 2px;
         }
 
         .bottom-disclaimer {
-            margin-top: 15px;
+            position: fixed;
+            bottom: 0px;
+            left: 0px;
+            right: 0px;
+            margin-bottom: 2px;
             border-top: 1px solid #e2e8f0;
-            padding-top: 6px;
+            padding-top: 4px;
             text-align: center;
             font-size: 8px;
             color: #94a3b8;
-            line-height: 1.3;
+            line-height: 1.25;
         }
     </style>
 </head>
@@ -457,35 +462,37 @@
     @endforeach
 
     <!-- Footer & Doctor Signature Section -->
-    <table class="footer-wrapper">
-        <tr>
-            <!-- Electronic Verification Seal -->
-            <td style="width: 55%;">
-                <div class="auth-seal">
-                    <strong>Electronic Report Verification:</strong><br>
-                    This laboratory report has been digitally approved, reviewed, and finalized by authorized clinical consultants.
-                </div>
-            </td>
-
-            <!-- Signature & Management Approval -->
-            <td style="width: 45%;">
-                <div class="signature-box">
-                    <div class="doctor-title">Medical Consultant / Consultant Pathologist</div>
-                    <div class="doctor-name">{{ $managementInfo }}</div>
-                    @if($signature && file_exists(public_path('storage/' . $signature)))
-                    <div class="signature-container">
-                        <span class="signature-label">Signature :</span>
-                        <img src="{{ public_path('storage/' . $signature) }}" class="signature-img" style="height: 70px; width: auto; vertical-align: middle;">
+    <div style="page-break-inside: avoid; margin-top: 10px;">
+        <table class="footer-wrapper" style="margin-top: 0;">
+            <tr>
+                <!-- Electronic Verification Seal -->
+                <td style="width: 42%; vertical-align: top;">
+                    <div class="auth-seal">
+                        <strong>Electronic Report Verification:</strong><br>
+                        This laboratory report has been digitally approved, reviewed, and finalized by authorized clinical consultants.
                     </div>
-                    @endif
-                </div>
-            </td>
-        </tr>
-    </table>
+                </td>
 
-    <!-- Disclaimer -->
+                <!-- Signature & Management Approval -->
+                <td style="width: 58%; vertical-align: top;">
+                    <div class="signature-box">
+                        <div class="doctor-title">Medical Consultant / Consultant Pathologist</div>
+                        <div class="doctor-name">{{ $managementInfo }}</div>
+                        @if($signature && file_exists(public_path('storage/' . $signature)))
+                        <div class="signature-container">
+                            <span class="signature-label">Signature :</span>
+                            <img src="{{ public_path('storage/' . $signature) }}" class="signature-img" style="height: 180px; width: auto; vertical-align: middle;">
+                        </div>
+                        @endif
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Bottom Page Disclaimer (Fixed at the absolute bottom) -->
     <div class="bottom-disclaimer">
-        <p style="margin: 0 0 3px 0;">{{ $disclaimer }}</p>
+        <p style="margin: 0 0 2px 0;">{{ $disclaimer }}</p>
         <p style="margin: 0;">{{ $labNameEn }} - LIMS Diagnostic System | Printed: {{ now()->format('Y-m-d H:i') }}</p>
     </div>
 
