@@ -37,10 +37,10 @@ class ManageTests extends Component
             $import = new TestsImport();
             Excel::import($import, $this->excelFile);
             
-            session()->flash('message', "Successfully imported/updated {$import->importedCount} tests.");
+            session()->flash('message', "تم استيراد وتحديث {$import->importedCount} تحليل بنجاح.");
             $this->reset('excelFile');
         } catch (\Exception $e) {
-            session()->flash('error', 'Error importing file: ' . $e->getMessage());
+            session()->flash('error', 'حدث خطأ أثناء استيراد الملف: ' . $e->getMessage());
         }
     }
 

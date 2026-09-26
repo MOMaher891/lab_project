@@ -85,7 +85,7 @@ class ManageSettings extends Component
             $this->existing_signature = $path;
         }
 
-        session()->flash('message', 'Settings updated successfully.');
+        session()->flash('message', 'تم حفظ وتحديث إعدادات المعمل بنجاح.');
     }
 
     public function render()

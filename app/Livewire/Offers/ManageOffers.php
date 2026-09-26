@@ -52,14 +52,14 @@ class ManageOffers extends Component
             'is_active' => $this->is_active,
         ]);
 
-        session()->flash('message', $this->offerId ? 'Offer updated.' : 'Offer created.');
+        session()->flash('message', $this->offerId ? 'تم تحديث بيانات العرض بنجاح.' : 'تم إضافة العرض الجديد بنجاح.');
         $this->closeModal();
     }
 
     public function delete($id)
     {
         Offer::find($id)->delete();
-        session()->flash('message', 'Offer deleted.');
+        session()->flash('message', 'تم حذف العرض بنجاح.');
     }
 
     public function closeModal()

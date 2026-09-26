@@ -196,7 +196,7 @@ class CreateVisit extends Component
         }
 
         return redirect()->route('patients.timeline', $this->patient_id)
-            ->with('message', 'Visit created successfully.');
+            ->with('message', 'تم تسجيل وحجز الزيارة بنجاح.');
     }
 
     public function render()
