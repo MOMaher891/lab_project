@@ -40,6 +40,14 @@ Route::get('/sitemap.xml', function () {
         ->header('Content-Type', 'application/xml; charset=utf-8');
 })->name('sitemap');
 
+// Fallback Secure Storage Asset Serving (fixes 403 Forbidden on servers with symlink restrictions)
+Route::get('/storage/{path}', function ($path) {
+    if (!\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+        abort(404);
+    }
+    return \Illuminate\Support\Facades\Storage::disk('public')->response($path);
+})->where('path', '.*')->name('storage.fallback');
+
 // Authenticated Medical Staff Portal
 Route::middleware(['auth'])->group(function () {
 
