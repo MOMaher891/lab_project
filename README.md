@@ -153,7 +153,7 @@ npm run dev
 php artisan serve
 ```
 
-Visit the application at: **[http://localhost:8000](http://localhost:8000)**
+Visit the application at: **[http://https://lab.scigatemsa.com:8000](http://https://lab.scigatemsa.com:8000)**
 
 ---
 

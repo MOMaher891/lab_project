@@ -42,10 +42,23 @@ Route::get('/sitemap.xml', function () {
 
 // Fallback Secure Storage Asset Serving (fixes 403 Forbidden on servers with symlink restrictions)
 Route::get('/storage/{path}', function ($path) {
-    if (!\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+    if (!$disk->exists($path)) {
         abort(404);
     }
-    return \Illuminate\Support\Facades\Storage::disk('public')->response($path);
+    
+    $fullPath = $disk->path($path);
+    $mimeType = $disk->mimeType($path) ?: 'application/octet-stream';
+
+    // Ensure correct SVG mime type
+    if (str_ends_with(strtolower($path), '.svg')) {
+        $mimeType = 'image/svg+xml';
+    }
+
+    return response()->file($fullPath, [
+        'Content-Type' => $mimeType,
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
 })->where('path', '.*')->name('storage.fallback');
 
 // Authenticated Medical Staff Portal

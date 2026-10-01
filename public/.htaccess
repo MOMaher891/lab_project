@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # Force storage requests directly to Laravel front controller (bypasses Apache 403 Forbidden on shared hosts)
+    RewriteRule ^storage/(.*)$ index.php [L,QSA]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
