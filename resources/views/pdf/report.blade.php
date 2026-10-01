@@ -377,8 +377,18 @@
 
             <!-- Center Logo -->
             <td style="width: 16%; text-align: center;">
-                @if($logo && file_exists(public_path('storage/' . $logo)))
-                <img src="{{ public_path('storage/' . $logo) }}" class="logo-img">
+                @php
+                    $logoPath = null;
+                    if ($logo) {
+                        if (file_exists(storage_path('app/public/' . $logo))) {
+                            $logoPath = storage_path('app/public/' . $logo);
+                        } elseif (file_exists(public_path('storage/' . $logo))) {
+                            $logoPath = public_path('storage/' . $logo);
+                        }
+                    }
+                @endphp
+                @if($logoPath)
+                <img src="{{ $logoPath }}" class="logo-img">
                 @else
                 <div class="logo-placeholder">LAB</div>
                 @endif
@@ -478,10 +488,20 @@
                     <div class="signature-box">
                         <div class="doctor-title">Medical Consultant / Consultant Pathologist</div>
                         <div class="doctor-name">{{ $managementInfo }}</div>
-                        @if($signature && file_exists(public_path('storage/' . $signature)))
+                        @php
+                            $signaturePath = null;
+                            if ($signature) {
+                                if (file_exists(storage_path('app/public/' . $signature))) {
+                                    $signaturePath = storage_path('app/public/' . $signature);
+                                } elseif (file_exists(public_path('storage/' . $signature))) {
+                                    $signaturePath = public_path('storage/' . $signature);
+                                }
+                            }
+                        @endphp
+                        @if($signaturePath)
                         <div class="signature-container">
                             <span class="signature-label">Signature :</span>
-                            <img src="{{ public_path('storage/' . $signature) }}" class="signature-img" style="height: 180px; width: auto; vertical-align: middle;">
+                            <img src="{{ $signaturePath }}" class="signature-img" style="height: 180px; width: auto; vertical-align: middle;">
                         </div>
                         @endif
                     </div>

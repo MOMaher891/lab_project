@@ -157,17 +157,26 @@
                         @if ($logo)
                             <img src="{{ $logo->temporaryUrl() }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm mb-4">
                         @elseif ($existing_logo)
-                            <img src="{{ asset('storage/' . $existing_logo) }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm mb-4">
+                            <div class="relative inline-block mb-4">
+                                <img src="{{ asset('storage/' . $existing_logo) }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm">
+                                <button type="button" wire:click="removeLogo" wire:confirm="هل أنت متأكد من رغبتك في حذف الشعار؟" class="absolute -top-2 -right-2 bg-rose-500 text-white rounded-full p-1 hover:bg-rose-600 shadow transition-all" title="حذف الشعار">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </button>
+                            </div>
                         @else
                             <svg class="mx-auto h-12 w-12 text-slate-350 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
                                 <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         @endif
-                        <label class="relative cursor-pointer bg-white rounded-lg border border-slate-200 px-4 py-2 text-xs sm:text-sm font-bold text-teal-600 hover:text-teal-700 transition-colors shadow-sm focus-within:outline-none inline-block">
-                            <span>تحميل الشعار الرسمي للمعمل</span>
-                            <input type="file" wire:model="logo" class="sr-only">
-                        </label>
-                        <p class="text-[10px] text-slate-400 mt-3 font-arabic">ملفات PNG أو JPG بحد أقصى 2 ميجابايت</p>
+                        <div>
+                            <label class="relative cursor-pointer bg-white rounded-lg border border-slate-200 px-4 py-2 text-xs sm:text-sm font-bold text-teal-600 hover:text-teal-700 transition-colors shadow-sm focus-within:outline-none inline-block">
+                                <span>تحميل الشعار الرسمي للمعمل</span>
+                                <input type="file" wire:model="logo" class="sr-only" accept="image/*">
+                            </label>
+                        </div>
+                        <div wire:loading wire:target="logo" class="text-xs text-teal-600 font-bold mt-2">جاري رفع الملف...</div>
+                        @error('logo') <span class="text-xs text-rose-500 block mt-1 font-arabic">{{ $message }}</span> @enderror
+                        <p class="text-[10px] text-slate-400 mt-3 font-arabic">ملفات PNG أو JPG أو SVG بحد أقصى 5 ميجابايت</p>
                     </div>
                 </div>
 
@@ -177,17 +186,26 @@
                         @if ($digital_signature)
                             <img src="{{ $digital_signature->temporaryUrl() }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm mb-4">
                         @elseif ($existing_signature)
-                            <img src="{{ asset('storage/' . $existing_signature) }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm mb-4">
+                            <div class="relative inline-block mb-4">
+                                <img src="{{ asset('storage/' . $existing_signature) }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm">
+                                <button type="button" wire:click="removeSignature" wire:confirm="هل أنت متأكد من رغبتك في حذف التوقيع؟" class="absolute -top-2 -right-2 bg-rose-500 text-white rounded-full p-1 hover:bg-rose-600 shadow transition-all" title="حذف التوقيع">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </button>
+                            </div>
                         @else
                             <svg class="mx-auto h-12 w-12 text-slate-350 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
                                 <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         @endif
-                        <label class="relative cursor-pointer bg-white rounded-lg border border-slate-200 px-4 py-2 text-xs sm:text-sm font-bold text-teal-600 hover:text-teal-700 transition-colors shadow-sm focus-within:outline-none inline-block">
-                            <span>تحميل توقيع المدير الطبي المعتمد</span>
-                            <input type="file" wire:model="digital_signature" class="sr-only">
-                        </label>
-                        <p class="text-[10px] text-slate-400 mt-3 font-arabic">ينصح باستخدام صورة توقيع بخلفية شفافة PNG</p>
+                        <div>
+                            <label class="relative cursor-pointer bg-white rounded-lg border border-slate-200 px-4 py-2 text-xs sm:text-sm font-bold text-teal-600 hover:text-teal-700 transition-colors shadow-sm focus-within:outline-none inline-block">
+                                <span>تحميل توقيع المدير الطبي المعتمد</span>
+                                <input type="file" wire:model="digital_signature" class="sr-only" accept="image/*">
+                            </label>
+                        </div>
+                        <div wire:loading wire:target="digital_signature" class="text-xs text-teal-600 font-bold mt-2">جاري رفع الملف...</div>
+                        @error('digital_signature') <span class="text-xs text-rose-500 block mt-1 font-arabic">{{ $message }}</span> @enderror
+                        <p class="text-[10px] text-slate-400 mt-3 font-arabic">ينصح باستخدام صورة توقيع بخلفية شفافة PNG بحد أقصى 5 ميجابايت</p>
                     </div>
                 </div>
             </div>

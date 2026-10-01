@@ -33,6 +33,28 @@ class ManageSettings extends Component
     public $existing_logo;
     public $existing_signature;
 
+    protected function rules()
+    {
+        return [
+            'lab_name_ar' => 'nullable|string|max:255',
+            'lab_name_en' => 'nullable|string|max:255',
+            'phone_inquiries' => 'nullable|string|max:100',
+            'phone_home_visits' => 'nullable|string|max:100',
+            'lab_address' => 'nullable|string|max:500',
+            'working_hours_sat_thu' => 'nullable|string|max:100',
+            'working_hours_friday' => 'nullable|string|max:100',
+            'instapay_details' => 'nullable|string|max:255',
+            'management_info' => 'nullable|string|max:255',
+            'disclaimer_notes' => 'nullable|string',
+            'seo_title' => 'nullable|string|max:255',
+            'seo_description' => 'nullable|string|max:500',
+            'seo_keywords' => 'nullable|string|max:500',
+            'google_site_verification' => 'nullable|string|max:255',
+            'logo' => 'nullable|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+            'digital_signature' => 'nullable|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+        ];
+    }
+
     public function mount()
     {
         $this->lab_name_ar = Setting::get('lab_name_ar', 'معمل الرحمن للتحاليل الطبية');
@@ -55,8 +77,26 @@ class ManageSettings extends Component
         $this->existing_signature = Setting::get('digital_signature');
     }
 
+    public function removeSignature()
+    {
+        Setting::set('digital_signature', null, 'image');
+        $this->existing_signature = null;
+        $this->digital_signature = null;
+        session()->flash('message', 'تم حذف التوقيع بنجاح.');
+    }
+
+    public function removeLogo()
+    {
+        Setting::set('lab_logo', null, 'image');
+        $this->existing_logo = null;
+        $this->logo = null;
+        session()->flash('message', 'تم حذف الشعار بنجاح.');
+    }
+
     public function save()
     {
+        $this->validate();
+
         Setting::set('lab_name_ar', $this->lab_name_ar);
         Setting::set('lab_name_en', $this->lab_name_en);
         Setting::set('phone_inquiries', $this->phone_inquiries);
@@ -77,12 +117,14 @@ class ManageSettings extends Component
             $path = $this->logo->store('settings', 'public');
             Setting::set('lab_logo', $path, 'image');
             $this->existing_logo = $path;
+            $this->logo = null;
         }
 
         if ($this->digital_signature) {
             $path = $this->digital_signature->store('settings', 'public');
             Setting::set('digital_signature', $path, 'image');
             $this->existing_signature = $path;
+            $this->digital_signature = null;
         }
 
         session()->flash('message', 'تم حفظ وتحديث إعدادات المعمل بنجاح.');
@@ -91,6 +133,6 @@ class ManageSettings extends Component
     public function render()
     {
         return view('livewire.settings.manage-settings')
-            ->layout('layouts.app'); // Use Breeze's app layout
+            ->layout('layouts.app');
     }
 }
