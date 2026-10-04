@@ -158,7 +158,7 @@
                             <img src="{{ $logo->temporaryUrl() }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm mb-4">
                         @elseif ($existing_logo)
                             <div class="relative inline-block mb-4">
-                                <img src="{{ asset('storage/' . $existing_logo) }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm">
+                                <img src="{{ url('media/' . $existing_logo) }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm">
                                 <button type="button" wire:click="removeLogo" wire:confirm="هل أنت متأكد من رغبتك في حذف الشعار؟" class="absolute -top-2 -right-2 bg-rose-500 text-white rounded-full p-1 hover:bg-rose-600 shadow transition-all" title="حذف الشعار">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                 </button>
@@ -187,7 +187,7 @@
                             <img src="{{ $digital_signature->temporaryUrl() }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm mb-4">
                         @elseif ($existing_signature)
                             <div class="relative inline-block mb-4">
-                                <img src="{{ asset('storage/' . $existing_signature) }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm">
+                                <img src="{{ url('media/' . $existing_signature) }}" class="mx-auto h-24 object-contain rounded-lg shadow-sm">
                                 <button type="button" wire:click="removeSignature" wire:confirm="هل أنت متأكد من رغبتك في حذف التوقيع؟" class="absolute -top-2 -right-2 bg-rose-500 text-white rounded-full p-1 hover:bg-rose-600 shadow transition-all" title="حذف التوقيع">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                 </button>

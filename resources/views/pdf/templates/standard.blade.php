@@ -85,18 +85,18 @@
 
 <!-- Doctor Notes & Diagnostic Conclusion -->
 @if($vt->doctor_notes || $vt->custom_diagnosis)
-    <div style="margin-top: 6px; margin-bottom: 12px;">
+    <div style="margin-top: 4px; margin-bottom: 6px;">
         @if($vt->doctor_notes)
             <div class="doctor-notes-card">
                 <span class="box-title">Clinical Notes & Recommendations (ملاحظات وتوصيات التقرير):</span>
-                <div style="line-height: 1.4;">{{ $vt->doctor_notes }}</div>
+                <div style="line-height: 1.3;">{{ $vt->doctor_notes }}</div>
             </div>
         @endif
 
         @if($vt->custom_diagnosis)
             <div class="doctor-diagnosis-card">
                 <span class="box-title">Conclusion & Final Diagnosis (التشخيص النهائي والاستنتاج):</span>
-                <div style="line-height: 1.4; font-weight: 600;">{{ $vt->custom_diagnosis }}</div>
+                <div style="line-height: 1.3; font-weight: 600;">{{ $vt->custom_diagnosis }}</div>
             </div>
         @endif
     </div>

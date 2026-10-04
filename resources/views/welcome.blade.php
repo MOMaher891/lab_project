@@ -14,7 +14,7 @@ $seoDescription = \App\Models\Setting::get('seo_description', 'معمل الرح
 $seoKeywords = \App\Models\Setting::get('seo_keywords', 'معمل الرحمن للتحاليل الطبية, معمل الرحمن الخصوص, معمل تحاليل في الخصوص, معمل الرحمن, معامل الخصوص, تحاليل طبية الخصوص, تحاليل دم الخصوص, زيارات منزلية للتحاليل بالخصوص, دكتور تحاليل الخصوص, باقات تحاليل الخصوص');
 $googleSiteVerification = \App\Models\Setting::get('google_site_verification', '');
 $labLogo = \App\Models\Setting::get('lab_logo');
-$ogImageUrl = $labLogo ? asset('storage/' . $labLogo) : asset('images/lab_hero_banner.png');
+$ogImageUrl = $labLogo ? url('media/' . $labLogo) : asset('images/lab_hero_banner.png');
 
 $medicalBusinessSchema = [
     '@context' => 'https://schema.org',
